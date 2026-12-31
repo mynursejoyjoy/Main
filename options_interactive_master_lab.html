@@ -35,6 +35,8 @@
     input[type=range] {
       accent-color: #0284c7;
     }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .kpi-num { font-variant-numeric: tabular-nums; }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -75,14 +77,15 @@
         </div>
       </div>
 
-      <!-- 5-Part Navigation Switcher -->
-      <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shadow-inner overflow-x-auto">
-        <button id="nav-module-1" class="px-2 sm:px-2.5 py-1.5 text-xs font-bold rounded-lg bg-sky-600 text-white shadow transition whitespace-nowrap"><span>📘 第一部分</span> <span class="hidden sm:inline">單一期權 & 六因子</span></button>
-        <button id="nav-module-2" class="px-2 sm:px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap"><span>📊 第二部分</span> <span class="hidden sm:inline">差價跨期方向性策略</span></button>
-        <button id="nav-module-3" class="px-2 sm:px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap"><span>⚡ 第三部分</span> <span class="hidden sm:inline">跨式/勒式/蝶式/鐵鷹</span></button>
-        <button id="nav-module-4" class="px-2 sm:px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap"><span>🎯 第四部分</span> <span class="hidden sm:inline">引伸波幅與價格範圍</span></button>
-        <button id="nav-module-5" class="px-2 sm:px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap"><span>🏛️ 第五部分</span> <span class="hidden sm:inline">未平倉OI與異動策略</span></button>
-      </div>
+      <!-- 6-Part Compact Navigation Switcher (fits cleanly on 1280px desktop) -->
+      <nav class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 shadow-inner overflow-x-auto max-w-full">
+        <button id="nav-module-1" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-sky-600 text-white shadow transition whitespace-nowrap cursor-pointer"><span>📘</span> <span class="hidden sm:inline">1 單一期權</span></button>
+        <button id="nav-module-2" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap cursor-pointer"><span>📊</span> <span class="hidden sm:inline">2 差價跨期</span></button>
+        <button id="nav-module-3" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap cursor-pointer"><span>⚡</span> <span class="hidden sm:inline">3 波動組合</span></button>
+        <button id="nav-module-4" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap cursor-pointer"><span>🎯</span> <span class="hidden sm:inline">4 波幅範圍</span></button>
+        <button id="nav-module-5" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap cursor-pointer"><span>🏛️</span> <span class="hidden sm:inline">5 OI 異動</span></button>
+        <button id="nav-module-6" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg text-amber-300 hover:text-white transition whitespace-nowrap cursor-pointer flex items-center gap-1"><span>🎡</span> <span class="hidden sm:inline">6 股票混合</span><span class="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">NEW</span></button>
+      </nav>
 
     </div>
   </header>
@@ -1458,7 +1461,7 @@
             <p class="text-xs text-slate-300 leading-relaxed">買入較低行使價 Call，同時賣出較高行使價 Call。賣方腿為買方腿提供補貼，大幅壓低建倉成本。</p>
             <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
               <li><strong>防禦波幅回落</strong>：兩腿 Vega 互相抵消，不會因財報後 IV 下跌而嚴重虧損。</li>
-              <li><strong>勝率要求</strong>：需股價在到期前切實上漲超越行使價 $K_1$。</li>
+              <li><strong>勝率要求</strong>：需股價在到期前切實上漲超越行使價 K<sub>1</sub>。</li>
               <li><strong>實戰時機</strong>：強烈預期正股即將爆發上漲，但希望控制最大虧損。</li>
             </ul>
           </div>
@@ -1484,7 +1487,7 @@
             <p class="text-xs text-slate-300 leading-relaxed">買入較高行使價 Put 做空，同時賣出較低行使價 Put 封頂。解決了單純買入 Put 面臨的時間值每日無情蒸發難題。</p>
             <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
               <li><strong>下行風險鎖死</strong>：即使正股遭遇無預警逼空大暴漲，虧損依然嚴格限制在淨借方成本。</li>
-              <li><strong>跌破鎖定暴利</strong>：一旦正股跌破 $K_1$，組合達到理論最高回報。</li>
+              <li><strong>跌破鎖定暴利</strong>：一旦正股跌破 K<sub>1</sub>，組合達到理論最高回報。</li>
               <li><strong>實戰時機</strong>：大盤破位或個股業績暴雷預期，希望穩健做空。</li>
             </ul>
           </div>
@@ -1507,7 +1510,7 @@
               <h4 class="text-base font-bold text-purple-400 flex items-center gap-2"><span>📅</span> 日曆跨期價差 (Calendar Spread)</h4>
               <span class="text-[10px] bg-purple-950 text-purple-300 border border-purple-800 px-2 py-0.5 rounded">時間差套利</span>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">賣出近到期日期權 ($T_1$)，買入遠到期日同行使價期權 ($T_2$)。利用近月期權的時間價值加速衰減快於遠月的規律獲利。</p>
+            <p class="text-xs text-slate-300 leading-relaxed">賣出近到期日期權 (T<sub>1</sub>)，買入遠到期日同行使價期權 (T<sub>2</sub>)。利用近月期權的時間價值加速衰減快於遠月的規律獲利。</p>
             <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
               <li><strong>帳篷形頂峰</strong>：在近月結算日，若正股剛好收在行使價，近月價值歸零，遠月價值最大化。</li>
               <li><strong>Vega 做多</strong>：日曆價差本質上是 Vega 淨多頭，進場時適合在<strong>隱含波動率低位</strong>建倉。</li>
@@ -1546,11 +1549,11 @@
               <h4 class="text-base font-bold text-emerald-400 flex items-center gap-2"><span>🕊️</span> 看漲海鷗 (Bullish Seagull)</h4>
               <span class="text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded font-mono">三隻腳做多</span>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">賣低價外 Put ($K_1$) + 買中間價平 Call ($K_2$) + 賣高價外 Call ($K_3$)。利用雙重賣方期權金全額補貼買權成本，實現零成本甚至淨收租看漲。</p>
+            <p class="text-xs text-slate-300 leading-relaxed">賣低價外 Put (K<sub>1</sub>) + 買中間價平 Call (K<sub>2</sub>) + 賣高價外 Call (K<sub>3</sub>)。利用雙重賣方期權金全額補貼買權成本，實現零成本甚至淨收租看漲。</p>
             <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-              <li><strong>雙翼融資零成本</strong>：賣出 $K_1$ Put 與 $K_3$ Call 雙重期權金，全數抵消 $K_2$ Call 的支出，建倉淨成本為零或微額淨收入。</li>
-              <li><strong>收益上限與安全墊</strong>：股價升至 $K_3$ 鎖定最高利潤 $(K_3 - K_2)$；正股在 $K_1$ 至 $K_2$ 間橫盤無虧損。</li>
-              <li><strong>實戰時機與紀律</strong>：溫和看多且願在 $K_1$ 承接優質正股的投資者，免除純買 Call 的時間值快速衰退痛點。</li>
+              <li><strong>雙翼融資零成本</strong>：賣出 K<sub>1</sub> Put 與 K<sub>3</sub> Call 雙重期權金，全數抵消 K<sub>2</sub> Call 的支出，建倉淨成本為零或微額淨收入。</li>
+              <li><strong>收益上限與安全墊</strong>：股價升至 K<sub>3</sub> 鎖定最高利潤 (K<sub>3</sub> - K<sub>2</sub>)；正股在 K<sub>1</sub> 至 K<sub>2</sub> 間橫盤無虧損。</li>
+              <li><strong>實戰時機與紀律</strong>：溫和看多且願在 K<sub>1</sub> 承接優質正股的投資者，免除純買 Call 的時間值快速衰退痛點。</li>
             </ul>
           </div>
 
@@ -1559,11 +1562,11 @@
               <h4 class="text-base font-bold text-rose-400 flex items-center gap-2"><span>🕊️</span> 看跌海鷗 (Bearish Seagull)</h4>
               <span class="text-[10px] bg-rose-950 text-rose-300 border border-rose-800 px-2 py-0.5 rounded font-mono">三隻腳做空</span>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">賣低價外 Put ($K_1$) + 買中間價平 Put ($K_2$) + 賣高價外 Call ($K_3$)。利用賣出兩翼期權金全額資助熊市認沽價差，實現零成本高槓桿防禦下行。</p>
+            <p class="text-xs text-slate-300 leading-relaxed">賣低價外 Put (K<sub>1</sub>) + 買中間價平 Put (K<sub>2</sub>) + 賣高價外 Call (K<sub>3</sub>)。利用賣出兩翼期權金全額資助熊市認沽價差，實現零成本高槓桿防禦下行。</p>
             <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-              <li><strong>零成本建立看空倉位</strong>：賣出上方 $K_3$ Call 與深價外 $K_1$ Put，全額補貼買入 $K_2$ Put，免借券利息與建倉支出。</li>
-              <li><strong>鎖定下行最大利潤</strong>：股價跌至 $K_1$ 以下鎖定最大利潤 $(K_2 - K_1)$，在 $K_1$ 至 $K_2$ 區間享有充沛做空收益。</li>
-              <li><strong>實戰時機與紀律</strong>：適合震盪偏空行情或為現貨股票組合避險；需嚴格設置上方 $K_3$ 止損以防極端單邊逼空暴漲。</li>
+              <li><strong>零成本建立看空倉位</strong>：賣出上方 K<sub>3</sub> Call 與深價外 K<sub>1</sub> Put，全額補貼買入 K<sub>2</sub> Put，免借券利息與建倉支出。</li>
+              <li><strong>鎖定下行最大利潤</strong>：股價跌至 K<sub>1</sub> 以下鎖定最大利潤 (K<sub>2</sub> - K<sub>1</sub>)，在 K<sub>1</sub> 至 K<sub>2</sub> 區間享有充沛做空收益。</li>
+              <li><strong>實戰時機與紀律</strong>：適合震盪偏空行情或為現貨股票組合避險；需嚴格設置上方 K<sub>3</sub> 止損以防極端單邊逼空暴漲。</li>
             </ul>
           </div>
         </div>
@@ -1728,7 +1731,7 @@
                 <div class="text-xs text-slate-300 space-y-1.5">
                   <div>• <strong>做法</strong>：買入一個較遠到期日、履約價較高 (ITM 深度價內) 的賣權 (Long Put)；同時賣出一個較近到期日、履約價較低 (OTM 價外) 的賣權 (Short Put)。</div>
                   <div>• <strong>市場預期</strong>：股價<strong>下跌或持穩</strong>。透過短天期賣權的時間流逝來獲利，並利用長天期 Put 鎖定下行做空利潤。</div>
-                  <div>• <strong>核心優勢</strong>：無需融券借券即可建立大槓桿做空倉位，且下行風險完全封頂於淨付出的權利金，徹底免除遭遇無預警逼空暴漲時的无限爆倉風險！</div>
+                  <div>• <strong>核心優勢</strong>：無需融券借券即可建立大槓桿做空倉位，且下行風險完全封頂於淨付出的權利金，徹底免除遭遇無預警逼空暴漲時的無限爆倉風險！</div>
                 </div>
               </div>
 
@@ -1756,20 +1759,20 @@
                 <div class="text-xs text-slate-300 space-y-1.5">
                   <div>• <strong>合約結構 (3-Legs)</strong>：
                     <ul class="list-disc list-inside ml-1 text-slate-400 space-y-0.5">
-                      <li>第一隻腳：賣出價外 Put (Short Put @ $K_1$) —— 下翼融資借箭</li>
-                      <li>第二隻腳：買入價平 Call (Long Call @ $K_2$) —— 看漲核心主體</li>
-                      <li>第三隻腳：賣出價外 Call (Short Call @ $K_3$) —— 上翼封頂收租</li>
+                      <li>第一隻腳：賣出價外 Put (Short Put @ K<sub>1</sub>) —— 下翼融資借箭</li>
+                      <li>第二隻腳：買入價平 Call (Long Call @ K<sub>2</sub>) —— 看漲核心主體</li>
+                      <li>第三隻腳：賣出價外 Call (Short Call @ K<sub>3</sub>) —— 上翼封頂收租</li>
                     </ul>
                   </div>
-                  <div>• <strong>融資原理</strong>：以 Short Put ($K_1$) 與 Short Call ($K_3$) 收取的雙重權利金，全額抵消 Long Call ($K_2$) 的成本，建倉淨支出為零或微額淨收入 (Net Credit)。</div>
+                  <div>• <strong>融資原理</strong>：以 Short Put (K<sub>1</sub>) 與 Short Call (K<sub>3</sub>) 收取的雙重權利金，全額抵消 Long Call (K<sub>2</sub>) 的成本，建倉淨支出為零或微額淨收入 (Net Credit)。</div>
                   <div>• <strong>盈虧特徵</strong>：
                     <ul class="list-disc list-inside ml-1 text-slate-400 space-y-0.5">
-                      <li>最大利潤：當正股大於或等於 K₃ (或升破 K₃) 時，鎖定最高利潤 $(K_3 - K_2) + 	ext{淨收入}$。</li>
-                      <li>打和點：$K_2 - 	ext{淨收入}$；在 $K_1$ 至 $K_2$ 之間橫盤無任何資金虧損。</li>
-                      <li>下行風險：若正股跌破 $K_1$，需在 $K_1$ 履行義務接貨買入現貨正股。</li>
+                      <li>最大利潤：當正股大於或等於 K₃ (或升破 K₃) 時，鎖定最高利潤 (K<sub>3</sub> - K<sub>2</sub>) + 淨收入。</li>
+                      <li>打和點：K<sub>2</sub> - 淨收入；在 K<sub>1</sub> 至 K<sub>2</sub> 之間橫盤無任何資金虧損。</li>
+                      <li>下行風險：若正股跌破 K<sub>1</sub>，需在 K<sub>1</sub> 履行義務接貨買入現貨正股。</li>
                     </ul>
                   </div>
-                  <div>• <strong>適用場景</strong>：強烈推薦用於<strong>看好優質權重龍頭股</strong>（如騰訊、美團、港交所或標普500），且本身具備現金實力、若股價回調至支撐位 $K_1$ 亦十分樂意長線撈底建倉的投資者。</div>
+                  <div>• <strong>適用場景</strong>：強烈推薦用於<strong>看好優質權重龍頭股</strong>（如騰訊、美團、港交所或標普500），且本身具備現金實力、若股價回調至支撐位 K<sub>1</sub> 亦十分樂意長線撈底建倉的投資者。</div>
                 </div>
               </div>
 
@@ -1784,20 +1787,20 @@
                 <div class="text-xs text-slate-300 space-y-1.5">
                   <div>• <strong>合約結構 (3-Legs)</strong>：
                     <ul class="list-disc list-inside ml-1 text-slate-400 space-y-0.5">
-                      <li>第一隻腳：賣出深價外 Put (Short Put @ $K_1$) —— 下翼封底收租</li>
-                      <li>第二隻腳：買入價平 Put (Long Put @ $K_2$) —— 看跌核心主體</li>
-                      <li>第三隻腳：賣出價外 Call (Short Call @ $K_3$) —— 上翼融資借箭</li>
+                      <li>第一隻腳：賣出深價外 Put (Short Put @ K<sub>1</sub>) —— 下翼封底收租</li>
+                      <li>第二隻腳：買入價平 Put (Long Put @ K<sub>2</sub>) —— 看跌核心主體</li>
+                      <li>第三隻腳：賣出價外 Call (Short Call @ K<sub>3</sub>) —— 上翼融資借箭</li>
                     </ul>
                   </div>
-                  <div>• <strong>融資原理</strong>：以 Short Call ($K_3$) 與 Short Put ($K_1$) 收取的雙重權利金，全額資助買入 Long Put ($K_2$)，徹底免除借券融券成本與高額利息。</div>
+                  <div>• <strong>融資原理</strong>：以 Short Call (K<sub>3</sub>) 與 Short Put (K<sub>1</sub>) 收取的雙重權利金，全額資助買入 Long Put (K<sub>2</sub>)，徹底免除借券融券成本與高額利息。</div>
                   <div>• <strong>盈虧特徵</strong>：
                     <ul class="list-disc list-inside ml-1 text-slate-400 space-y-0.5">
-                      <li>最大利潤：當正股小於或等於 K₁ (或跌破 K₁) 時，鎖定最大收益 $(K_2 - K_1) + 	ext{淨收入}$。</li>
-                      <li>打和點：$K_2 + 	ext{淨收入}$；在 $K_1$ 至 $K_2$ 區間享有充沛做空收益。</li>
-                      <li>上方風險：若正股遭遇無預警極端逼空暴漲升破 $K_3$，上方短 Call 存在單邊敞口風險。</li>
+                      <li>最大利潤：當正股小於或等於 K₁ (或跌破 K₁) 時，鎖定最大收益 (K<sub>2</sub> - K<sub>1</sub>) + 淨收入。</li>
+                      <li>打和點：K<sub>2</sub> + 淨收入；在 K<sub>1</sub> 至 K<sub>2</sub> 區間享有充沛做空收益。</li>
+                      <li>上方風險：若正股遭遇無預警極端逼空暴漲升破 K<sub>3</sub>，上方短 Call 存在單邊敞口風險。</li>
                     </ul>
                   </div>
-                  <div>• <strong>適用場景</strong>：適合在技術面頂部背離、宏觀下行週期中建立高槓桿空頭防禦，或為龐大的現貨股票投資組合進行「零現金成本下行避險保險」；需嚴格在 $K_3$ 設置停損紀律。</div>
+                  <div>• <strong>適用場景</strong>：適合在技術面頂部背離、宏觀下行週期中建立高槓桿空頭防禦，或為龐大的現貨股票投資組合進行「零現金成本下行避險保險」；需嚴格在 K<sub>3</sub> 設置停損紀律。</div>
                 </div>
               </div>
 
@@ -1973,7 +1976,7 @@
             <span id="m3-badge-vega" class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-pink-500/20 text-pink-400">Vega 做多</span>
           </div>
           <div class="text-2xl font-bold tracking-tight text-pink-300 mt-1" id="m3-val-netvega">+0.228</div>
-          <div class="text-[11px] text-slate-300 font-medium mt-1">IV 每升 1% 獲利 +$0.23</div>
+          <div class="text-[11px] text-slate-300 font-medium mt-1" id="m3-desc-netvega">IV 每升 1% 獲利 +$0.23</div>
         </div>
       </div>
 
@@ -2428,7 +2431,7 @@
             <p class="text-xs text-slate-300 leading-relaxed">買入 1 張低 Call + 賣出 2 張中間 Call + 買入 1 張高 Call。實質上是將一個 Bull Call Spread 與一個 Bear Call Spread 完美拼接。</p>
             <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
               <li><strong>極限盈虧比</strong>：最大虧損僅為微小淨支付權利金（通常僅為行使價間隔的 10%~20%），但最大利潤可高達 5 至 10 倍！</li>
-              <li><strong>針尖頂峰</strong>：正股在到期當日若收盤於中間行使價 $K_2$，四腿期權的內在價值結合達到最完美暴擊點。</li>
+              <li><strong>針尖頂峰</strong>：正股在到期當日若收盤於中間行使價 K<sub>2</sub>，四腿期權的內在價值結合達到最完美暴擊點。</li>
               <li><strong>結算日 Pin Risk</strong>：期權結算日前夕，如果正股圍繞中間價格震盪，蝶式能以極低風險捕獲巨大的時間值塌縮收益。</li>
             </ul>
           </div>
@@ -2451,7 +2454,7 @@
     </div>
 
     <!-- ========================================================================= -->
-  <!-- MODULE 4: Implied Volatility & Expected Move Range Calculator (Slide 19 & 50) -->
+  <!-- MODULE 4: Implied Volatility & Expected Move Range Calculator  -->
   <!-- ========================================================================= -->
   <div id="module-4-container" class="hidden space-y-6">
 
@@ -2478,7 +2481,7 @@
       <!-- Real-Time Expected Move Output Metric Dashboard -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         
-        <!-- 1. Monthly Expected Move (Slide 50 Exact Method a) -->
+        <!-- 1. Monthly Expected Move  -->
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs text-emerald-400 font-bold">1 個月標準期結範圍 (IV/√12)</span>
@@ -2516,7 +2519,7 @@
           </div>
           <div class="mt-2 space-y-1">
             <div class="text-xl sm:text-2xl font-bold text-amber-300 font-mono" id="m4-val-daily">±288.5 點</div>
-            <div class="text-xs text-slate-400 font-mono" id="m4-desc-daily">每日標準差: ±1.52% (Rule of 16)</div>
+            <div class="text-xs text-slate-400 font-mono" id="m4-desc-daily">交易日 (Rule of 16: IV/16) ±1.25% · 日曆日 ±1.05%</div>
           </div>
           <div class="text-[11px] text-slate-500 mt-2 border-t border-slate-800/80 pt-1.5">
             今日波動常態區間: <span class="text-slate-300 font-mono" id="m4-val-daily-range">18,711 ~ 19,289</span>
@@ -2571,7 +2574,7 @@
               <input type="range" id="m4-input-S" min="1000" max="35000" step="50" value="25000" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
               <div class="flex justify-between text-[10px] text-slate-500 mt-1">
                 <span>1,000</span>
-                <span class="text-emerald-400/80">中心期望錨點 ($\mu$)</span>
+                <span class="text-emerald-400/80">中心期望錨點 (<i>μ</i>)</span>
                 <span>35,000 (自填不設限)</span>
               </div>
             </div>
@@ -2583,14 +2586,14 @@
                   <span class="text-pink-400 font-mono">IV</span> 引伸波幅 / VHSI (Implied Volatility)
                 </label>
                 <div class="flex items-center gap-1">
-                  <input type="number" id="m4-num-iv" min="1" max="250" step="0.5" value="29" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-pink-400 text-xs focus:ring-1 focus:ring-pink-500 focus:outline-none">
+                  <input type="number" id="m4-num-iv" min="1" max="250" step="0.5" value="20" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-pink-400 text-xs focus:ring-1 focus:ring-pink-500 focus:outline-none">
                   <span class="text-slate-400">%</span>
                 </div>
               </div>
-              <input type="range" id="m4-input-iv" min="5" max="150" step="0.5" value="29" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-pink-500">
+              <input type="range" id="m4-input-iv" min="5" max="150" step="0.5" value="20" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-pink-500">
               <div class="flex justify-between text-[10px] text-slate-500 mt-1">
                 <span>5% (極低波幅)</span>
-                <span class="text-pink-400/80">市場對未來的預期波幅 (Slide 19)</span>
+                <span class="text-pink-400/80">市場對未來的預期波幅 </span>
                 <span>150% (恐慌狂飆)</span>
               </div>
             </div>
@@ -2624,18 +2627,18 @@
               </div>
             </div>
 
-            <!-- 4. Historical Volatility HV Reference (Slide 19) -->
+            <!-- 4. Historical Volatility HV Reference  -->
             <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
               <div class="flex items-center justify-between text-xs mb-1.5">
                 <label for="m4-input-hv" class="font-semibold text-slate-200 flex items-center gap-1.5">
                   <span class="text-indigo-400 font-mono">HV</span> 歷史波幅參考 (Historical Volatility)
                 </label>
                 <div class="flex items-center gap-1">
-                  <input type="number" id="m4-num-hv" min="1" max="250" step="0.5" value="22" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-indigo-400 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                  <input type="number" id="m4-num-hv" min="1" max="250" step="0.5" value="16" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-indigo-400 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
                   <span class="text-slate-400">%</span>
                 </div>
               </div>
-              <input type="range" id="m4-input-hv" min="5" max="150" step="0.5" value="22" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-indigo-500">
+              <input type="range" id="m4-input-hv" min="5" max="150" step="0.5" value="16" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-indigo-500">
               <div class="text-[10px] text-slate-300 font-medium mt-1" id="m4-desc-hviv">
                 IV (29%) 高於 HV (22%)：期權價格相對昂貴，適宜作為賣方 (Credit Spread / Iron Condor)。
               </div>
@@ -3265,6 +3268,497 @@
 
 
   <!-- Global Footer -->
+  <!-- ========================================================================= -->
+  <!-- MODULE 6: Stock + Option Hybrid Strategies & Wheel Simulator (NEW)        -->
+  <!-- ========================================================================= -->
+  <div id="module-6-container" class="hidden space-y-6">
+
+    <!-- Top Sub-Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs text-slate-300 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="font-bold text-white">第六部分：股票＋期權混合策略與飛輪研究室 (Covered Call · CSP · Naked Put · Collar · Repair · Wheel)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Contract Multiplier / Lot Size Switcher -->
+        <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-lg p-0.5 text-[11px]">
+          <span class="text-slate-400 px-1.5">股數乘數:</span>
+          <button type="button" data-m6mult="1" class="m6-mult-btn px-2 py-1 rounded text-slate-400 hover:text-white transition">1股</button>
+          <button type="button" data-m6mult="100" class="m6-mult-btn px-2 py-1 rounded bg-amber-600 text-white font-bold transition">100股(美股)</button>
+          <button type="button" data-m6mult="500" class="m6-mult-btn px-2 py-1 rounded text-slate-400 hover:text-white transition">500股</button>
+          <button type="button" data-m6mult="1000" class="m6-mult-btn px-2 py-1 rounded text-slate-400 hover:text-white transition">1000股</button>
+        </div>
+        <span id="m6-strat-badge" class="text-xs px-2.5 py-1 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          🏠 備兌認購 (Covered Call)
+        </span>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+      <!-- Strategy Selector Ribbon (7 Hybrid Strategies) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 shadow-xl">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          <button type="button" data-m6strat="cc" class="m6-strat-btn text-left p-2.5 rounded-xl bg-amber-950/70 border-2 border-amber-500 text-white shadow-lg transition cursor-pointer">
+            <div class="text-xs font-bold whitespace-nowrap">🏠 備兌認購</div>
+            <div class="text-[10px] text-amber-300 mt-0.5">Covered Call · 持股收租</div>
+          </button>
+          <button type="button" data-m6strat="csp" class="m6-strat-btn text-left p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-emerald-500/60 text-slate-300 hover:text-white transition cursor-pointer">
+            <div class="text-xs font-bold whitespace-nowrap">💰 現金接貨</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Cash-Secured Put</div>
+          </button>
+          <button type="button" data-m6strat="naked-put" class="m6-strat-btn text-left p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-rose-500/60 text-slate-300 hover:text-white transition cursor-pointer">
+            <div class="text-xs font-bold whitespace-nowrap">⚠️ 裸賣接貨</div>
+            <div class="text-[10px] text-rose-400 mt-0.5">Naked Short Put</div>
+          </button>
+          <button type="button" data-m6strat="pp" class="m6-strat-btn text-left p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/60 text-slate-300 hover:text-white transition cursor-pointer">
+            <div class="text-xs font-bold whitespace-nowrap">🛡️ 保護認沽</div>
+            <div class="text-[10px] text-sky-400 mt-0.5">Protective Put · 保險</div>
+          </button>
+          <button type="button" data-m6strat="collar" class="m6-strat-btn text-left p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/60 text-slate-300 hover:text-white transition cursor-pointer">
+            <div class="text-xs font-bold whitespace-nowrap">🔒 領口對沖</div>
+            <div class="text-[10px] text-indigo-400 mt-0.5">Collar · 鎖底封頂</div>
+          </button>
+          <button type="button" data-m6strat="repair" class="m6-strat-btn text-left p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-purple-500/60 text-slate-300 hover:text-white transition cursor-pointer">
+            <div class="text-xs font-bold whitespace-nowrap">🔧 比率解套</div>
+            <div class="text-[10px] text-purple-400 mt-0.5">Stock Repair · 補倉</div>
+          </button>
+          <button type="button" data-m6strat="wheel" class="m6-strat-btn text-left p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-cyan-500/60 text-slate-300 hover:text-white transition cursor-pointer">
+            <div class="text-xs font-bold whitespace-nowrap">🎡 飛輪循環</div>
+            <div class="text-[10px] text-cyan-400 mt-0.5">The Wheel · 模擬器</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 8 KPI Dashboard -->
+      <div id="m6-kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 tabular-nums">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-xs text-slate-400 font-medium" id="m6-lbl-net">淨期權金 (每股)</span>
+          <div class="text-xl font-bold tracking-tight text-emerald-400 mt-1" id="m6-val-net">+$2.20</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="m6-desc-net">總額 +$220</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-xs text-amber-400 font-medium" id="m6-lbl-basis">有效持股/接貨成本</span>
+          <div class="text-xl font-bold tracking-tight text-amber-300 mt-1" id="m6-val-basis">$97.80</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="m6-desc-basis">折讓 2.2%</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-xs text-cyan-400 font-medium" id="m6-lbl-yield">靜態 / 年化回報</span>
+          <div class="text-xl font-bold tracking-tight text-cyan-300 mt-1" id="m6-val-yield">2.25%</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="m6-desc-yield">年化 27.4%</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-xs text-emerald-400 font-medium">最大盈利</span>
+          <div class="text-xl font-bold tracking-tight text-emerald-400 mt-1" id="m6-val-maxp">+$720</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="m6-desc-maxp">封頂於 $105</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-xs text-rose-400 font-medium">最大虧損</span>
+          <div class="text-xl font-bold tracking-tight text-rose-400 mt-1" id="m6-val-maxl">-$9,780</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="m6-desc-maxl">跌至 $0</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-xs text-sky-400 font-medium">所需資金</span>
+          <div class="text-xl font-bold tracking-tight text-sky-300 mt-1" id="m6-val-cap">$9,780</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="m6-desc-cap">含 100 股正股</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-xs text-purple-400 font-medium">獲利勝率 (PoP)</span>
+          <div class="text-xl font-bold tracking-tight text-purple-300 mt-1" id="m6-val-pop">61.2%</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="m6-desc-pop">打和價 $97.80</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-xs text-indigo-400 font-medium">組合淨 Delta</span>
+          <div class="text-xl font-bold tracking-tight text-indigo-300 mt-1" id="m6-val-delta">+0.68</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="m6-desc-delta">純持股為 +1.00</div>
+        </div>
+      </div>
+
+      <!-- Standard Hybrid Strategy Simulator (cc, csp, naked-put, pp, collar, repair) -->
+      <div id="m6-standard-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Controls -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800 flex-wrap gap-2">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">⚙️ 混合策略參數</h3>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="m6-btn-zero-collar" class="hidden text-[11px] bg-indigo-900/70 hover:bg-indigo-800 text-indigo-200 px-2.5 py-1 rounded border border-indigo-500/50 transition cursor-pointer">
+                  ✨ 試算零成本領口
+                </button>
+                <button type="button" id="m6-btn-reset" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded border border-slate-700 transition cursor-pointer">
+                  🎯 重設 ATM
+                </button>
+              </div>
+            </div>
+
+            <!-- Spot Price S -->
+            <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="m6-input-S" class="font-semibold text-slate-200"><span class="text-emerald-400 font-mono">S</span> 正股現價 (Spot Price)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-slate-400">$</span>
+                  <input type="number" id="m6-num-S" min="1" step="0.5" value="100" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-emerald-400 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+                </div>
+              </div>
+              <input type="range" id="m6-input-S" min="20" max="300" step="1" value="100" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+            </div>
+
+            <!-- Stock Cost Basis S0 (Hidden for CSP / Naked Put) -->
+            <div id="m6-cost-wrap" class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="m6-input-cost" class="font-semibold text-slate-200"><span class="text-amber-400 font-mono">S<sub>0</sub></span> 正股買入成本價 (Cost Basis)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-slate-400">$</span>
+                  <input type="number" id="m6-num-cost" min="1" step="0.5" value="100" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-amber-400 text-xs focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                </div>
+              </div>
+              <input type="range" id="m6-input-cost" min="20" max="300" step="1" value="100" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-amber-500">
+              <div class="text-[10px] text-slate-400 mt-1" id="m6-cost-hint">若正股買入價高於現價（例如套牢），可試下「比率解套 (Stock Repair)」。</div>
+            </div>
+
+            <!-- Put Strike Kp (for CSP, Naked Put, PP, Collar) -->
+            <div id="m6-kp-wrap" class="hidden bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="m6-input-kp" class="font-semibold text-slate-200" id="m6-lbl-kp"><span class="text-rose-400 font-mono">K<sub>p</sub></span> Put 行使價 (接貨價 / 保護底價)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-slate-400">$</span>
+                  <input type="number" id="m6-num-kp" min="1" step="0.5" value="95" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-rose-400 text-xs focus:ring-1 focus:ring-rose-500 focus:outline-none">
+                </div>
+              </div>
+              <input type="range" id="m6-input-kp" min="20" max="300" step="1" value="95" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-rose-500">
+            </div>
+
+            <!-- Call Strike Kc (for CC, Collar, Repair) -->
+            <div id="m6-kc-wrap" class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="m6-input-kc" class="font-semibold text-slate-200" id="m6-lbl-kc"><span class="text-sky-400 font-mono">K<sub>c</sub></span> Call 行使價 (封頂收租價)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-slate-400">$</span>
+                  <input type="number" id="m6-num-kc" min="1" step="0.5" value="105" class="w-20 bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-sky-400 text-xs focus:ring-1 focus:ring-sky-500 focus:outline-none">
+                </div>
+              </div>
+              <input type="range" id="m6-input-kc" min="20" max="300" step="1" value="105" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-sky-500">
+            </div>
+
+            <!-- Repair Buy Call K_long (Only for Stock Repair) -->
+            <div id="m6-kr-wrap" class="hidden bg-slate-950/60 p-3 rounded-xl border border-purple-500/40">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="m6-input-kr" class="font-semibold text-slate-200"><span class="text-purple-400 font-mono">K<sub>1</sub></span> 買入 1 張 Call 行使價 (較低)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-slate-400">$</span>
+                  <input type="number" id="m6-num-kr" min="1" step="0.5" value="100" class="w-20 bg-slate-800 border border-purple-600 rounded px-2 py-0.5 text-right font-mono text-purple-300 text-xs focus:ring-1 focus:ring-purple-500 focus:outline-none">
+                </div>
+              </div>
+              <input type="range" id="m6-input-kr" min="20" max="300" step="1" value="100" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-purple-500">
+              <div class="text-[10px] text-purple-300/90 mt-1">Stock Repair = 正股 + 買 1 張 K<sub>1</sub> Call + 賣 2 張 K<sub>c</sub> Call</div>
+            </div>
+
+            <!-- Margin Requirement % (Only for Naked Short Put) -->
+            <div id="m6-margin-wrap" class="hidden bg-rose-950/30 p-3 rounded-xl border border-rose-500/40">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="m6-input-margin" class="font-semibold text-rose-200">保證金比例 (Margin %)</label>
+                <span class="font-mono font-bold text-rose-300" id="m6-disp-margin">20%</span>
+              </div>
+              <input type="range" id="m6-input-margin" min="10" max="100" step="5" value="20" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-rose-500">
+              <div class="text-[10px] text-rose-300/90 mt-1.5" id="m6-margin-warn">
+                ⚠️ 裸賣槓桿高，但跌市時保證金需求會隨股價急跌而大幅膨脹，切勿滿倉操作！
+              </div>
+            </div>
+
+            <!-- Days to Expiry & IV & Dividend -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="text-slate-300 font-semibold">到期天數 (DTE)</span>
+                  <span class="font-mono text-amber-400" id="m6-disp-dte">30天</span>
+                </div>
+                <input type="range" id="m6-input-dte" min="1" max="180" step="1" value="30" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-amber-500">
+              </div>
+              <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="text-slate-300 font-semibold">引伸波幅 (IV)</span>
+                  <span class="font-mono text-pink-400" id="m6-disp-iv">30%</span>
+                </div>
+                <input type="range" id="m6-input-iv" min="5" max="120" step="1" value="30" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-pink-500">
+              </div>
+            </div>
+
+            <!-- Time Decay Travel Slider -->
+            <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-slate-200 font-semibold">⏳ 模擬時間推進 (Days Passed)</span>
+                <span class="font-mono text-sky-400" id="m6-disp-passed">第 0 天 / 剩 30 天</span>
+              </div>
+              <input type="range" id="m6-input-passed" min="0" max="30" step="0.5" value="0" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-sky-500">
+            </div>
+
+            <!-- Strategy Summary Mechanics -->
+            <div id="m6-mech-box" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 text-xs space-y-2">
+              <div class="font-bold text-amber-300" id="m6-mech-title">核心機制與實戰重點</div>
+              <div class="grid grid-cols-1 gap-1.5 text-slate-300 leading-relaxed" id="m6-mech-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Chart -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800 mb-4">
+              <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                <button type="button" id="m6-tab-pnl" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-600 text-white shadow transition cursor-pointer">
+                  📈 損益對比 (vs 純持股)
+                </button>
+                <button type="button" id="m6-tab-decay" class="px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition cursor-pointer">
+                  ⏳ 時間衰減演變
+                </button>
+                <button type="button" id="m6-tab-greeks" class="px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition cursor-pointer">
+                  🧮 組合淨 Greeks
+                </button>
+              </div>
+              <div id="m6-greek-sel" class="hidden flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+                <button type="button" data-m6g="delta" class="m6-g-btn px-2 py-1 text-[11px] font-bold rounded bg-sky-600 text-white">Δ Delta</button>
+                <button type="button" data-m6g="gamma" class="m6-g-btn px-2 py-1 text-[11px] font-medium rounded text-slate-400 hover:text-white">Γ Gamma</button>
+                <button type="button" data-m6g="theta" class="m6-g-btn px-2 py-1 text-[11px] font-medium rounded text-slate-400 hover:text-white">θ Theta</button>
+                <button type="button" data-m6g="vega" class="m6-g-btn px-2 py-1 text-[11px] font-medium rounded text-slate-400 hover:text-white">ν Vega</button>
+              </div>
+            </div>
+
+            <div class="relative w-full h-[390px]">
+              <canvas id="m6Chart"></canvas>
+            </div>
+
+            <div class="mt-4 bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 leading-relaxed" id="m6-chart-insight">
+              載入中...
+            </div>
+
+            <!-- Real-world Cashflow Breakdown -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs tabular-nums" id="m6-leg-breakdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wheel Lifecycle Interactive Simulator (Only visible when strat === 'wheel') -->
+      <div id="m6-wheel-workspace" class="hidden space-y-5">
+        <div class="bg-slate-900 border border-cyan-500/40 rounded-2xl p-5 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">🎡 Wheel 飛輪策略互動模擬器（CSP 接貨 → Covered Call 收租 → 被 Call 走循環）</h3>
+              <p class="text-xs text-slate-400 mt-0.5">親手操作每一輪到期結果，即時睇到「累積權利金」點樣一路壓低實際持股成本，亦可以模擬「大跌深套風險」！</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="wheel-sim-6" class="text-xs bg-cyan-700 hover:bg-cyan-600 text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">
+                ⚡ 一鍵模擬 6 輪震盪市
+              </button>
+              <button type="button" id="wheel-sim-crash" class="text-xs bg-rose-900/70 hover:bg-rose-800 text-rose-200 px-3 py-1.5 rounded-lg border border-rose-500/40 font-bold transition cursor-pointer">
+                📉 模擬股價暴跌 -30%
+              </button>
+              <button type="button" id="wheel-reset" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition cursor-pointer">
+                🔄 重設飛輪
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Step Visual Pipeline -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+            <div id="wheel-step-1" class="p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950/40">
+              <div class="font-bold text-cyan-300">步驟 1 · 賣出 CSP 收租</div>
+              <div class="text-slate-300 mt-1">持有現金準備接貨，每月賣出價外 Put 賺權利金</div>
+            </div>
+            <div id="wheel-step-2" class="p-3 rounded-xl border border-slate-800 bg-slate-950/60">
+              <div class="font-bold text-slate-300">步驟 2 · 跌破行權接貨</div>
+              <div class="text-slate-400 mt-1">未跌破 → 返去步驟 1；跌破 → 折價接貨正股</div>
+            </div>
+            <div id="wheel-step-3" class="p-3 rounded-xl border border-slate-800 bg-slate-950/60">
+              <div class="font-bold text-slate-300">步驟 3 · 賣出 CC 收租</div>
+              <div class="text-slate-400 mt-1">持股賣出價外 Call，繼續賺權利金降成本</div>
+            </div>
+            <div id="wheel-step-4" class="p-3 rounded-xl border border-slate-800 bg-slate-950/60">
+              <div class="font-bold text-slate-300">步驟 4 · 被 Call 走止賺</div>
+              <div class="text-slate-400 mt-1">股價升破 Call 行使價，套現利潤再返步驟 1！</div>
+            </div>
+          </div>
+
+          <!-- Interactive Action Panel + Live Summary Chart -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-5 bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white" id="wheel-phase-title">目前階段：賣出 Cash-Secured Put (第 1 輪)</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold" id="wheel-holding-badge">持有現金</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-xs tabular-nums">
+                <div>
+                  <label class="text-slate-400 block mb-1">當前正股價 ($)</label>
+                  <input type="number" id="wheel-input-spot" value="100" step="1" class="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 font-mono text-emerald-400 font-bold">
+                </div>
+                <div>
+                  <label class="text-slate-400 block mb-1" id="wheel-lbl-strike">Short Put 行使價 ($)</label>
+                  <input type="number" id="wheel-input-strike" value="95" step="1" class="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 font-mono text-amber-400 font-bold">
+                </div>
+                <div>
+                  <label class="text-slate-400 block mb-1">本輪 DTE (天)</label>
+                  <input type="number" id="wheel-input-dte" value="30" min="1" step="1" class="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 font-mono text-sky-400">
+                </div>
+                <div>
+                  <label class="text-slate-400 block mb-1">引伸波幅 IV (%)</label>
+                  <input type="number" id="wheel-input-iv" value="32" min="5" max="150" step="1" class="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 font-mono text-pink-400">
+                </div>
+              </div>
+
+              <div class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs tabular-nums flex items-center justify-between">
+                <span class="text-slate-300">BSM 估算本輪收取期權金：</span>
+                <span class="font-mono font-bold text-emerald-400 text-sm" id="wheel-est-prem">+$2.35 / 股 (+$235)</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="wheel-action-buttons">
+                <button type="button" id="wheel-btn-otm" class="p-3 rounded-xl bg-emerald-900/50 hover:bg-emerald-800/70 border border-emerald-500/50 text-left transition cursor-pointer">
+                  <div class="text-xs font-bold text-emerald-300" id="wheel-btn-otm-title">✅ 到期未跌破 (OTM 過期)</div>
+                  <div class="text-[10px] text-slate-300 mt-0.5" id="wheel-btn-otm-desc">全收權利金，保留現金繼續賣 Put</div>
+                </button>
+                <button type="button" id="wheel-btn-itm" class="p-3 rounded-xl bg-amber-900/50 hover:bg-amber-800/70 border border-amber-500/50 text-left transition cursor-pointer">
+                  <div class="text-xs font-bold text-amber-300" id="wheel-btn-itm-title">📥 跌破行權 (接貨正股)</div>
+                  <div class="text-[10px] text-slate-300 mt-0.5" id="wheel-btn-itm-desc">扣減累積權利金，轉入 Covered Call</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs tabular-nums">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                  <div class="text-slate-400">累積已收權利金</div>
+                  <div class="text-lg font-bold text-emerald-400 mt-0.5" id="wheel-stat-prem">$0</div>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                  <div class="text-slate-400">實際調整成本價</div>
+                  <div class="text-lg font-bold text-amber-300 mt-0.5" id="wheel-stat-basis">—</div>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                  <div class="text-slate-400">總淨損益 (已+未實現)</div>
+                  <div class="text-lg font-bold text-cyan-300 mt-0.5" id="wheel-stat-pnl">$0</div>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                  <div class="text-slate-400">累積天數 / 年化報酬</div>
+                  <div class="text-lg font-bold text-purple-300 mt-0.5" id="wheel-stat-ann">0 天 · 0.0%</div>
+                </div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 relative h-[240px]">
+                <canvas id="wheelChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wheel Ledger Table -->
+          <div class="overflow-x-auto border border-slate-800 rounded-xl">
+            <table class="w-full text-xs text-left tabular-nums">
+              <thead class="bg-slate-950 text-slate-400 uppercase text-[11px] border-b border-slate-800">
+                <tr>
+                  <th class="px-3 py-2">輪次</th>
+                  <th class="px-3 py-2">操作</th>
+                  <th class="px-3 py-2">行使價</th>
+                  <th class="px-3 py-2">結果</th>
+                  <th class="px-3 py-2 text-right">本輪權利金</th>
+                  <th class="px-3 py-2 text-right">調整後成本</th>
+                  <th class="px-3 py-2 text-right">總淨損益</th>
+                </tr>
+              </thead>
+              <tbody id="wheel-ledger-body" class="divide-y divide-slate-800/70 text-slate-300">
+                <tr><td colspan="7" class="px-3 py-5 text-center text-slate-500">尚未執行任何輪次 — 請按上方按鈕開始模擬，或按「⚡ 一鍵模擬 6 輪震盪市」。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Educational Comparison Matrix & Risk Notes -->
+      <section class="mt-8 pt-6 border-t border-slate-800 space-y-5">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">📚 股票＋期權混合策略全攻略對比表</h3>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="px-4 py-3">策略名稱</th>
+                  <th class="px-4 py-3">結構組成</th>
+                  <th class="px-4 py-3">幾時用（市況）</th>
+                  <th class="px-4 py-3">最大盈利</th>
+                  <th class="px-4 py-3">最大風險 / 缺點</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 text-slate-300">
+                <tr>
+                  <td class="px-4 py-2.5 font-bold text-amber-300 whitespace-nowrap">Covered Call (備兌認購)</td>
+                  <td class="px-4 py-2.5">持股 + 賣出 OTM Call</td>
+                  <td class="px-4 py-2.5">溫和看漲 / 橫行收息</td>
+                  <td class="px-4 py-2.5 text-emerald-400">(K<sub>c</sub> - S<sub>0</sub>) + 權利金</td>
+                  <td class="px-4 py-2.5 text-rose-300">暴漲會踏空；大跌僅減輕權利金緩衝</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-bold text-emerald-300 whitespace-nowrap">Cash-Secured Put (現金接貨)</td>
+                  <td class="px-4 py-2.5">足額現金 + 賣出 OTM Put</td>
+                  <td class="px-4 py-2.5">想低位吸納優質股 / 橫行</td>
+                  <td class="px-4 py-2.5 text-emerald-400">權利金封頂</td>
+                  <td class="px-4 py-2.5 text-rose-300">暴跌時仍須以 K<sub>p</sub> 接貨（但成本較現價低）</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-bold text-rose-300 whitespace-nowrap">Naked Short Put (裸賣接貨)</td>
+                  <td class="px-4 py-2.5">保證金槓桿 + 賣出 OTM Put</td>
+                  <td class="px-4 py-2.5">高經驗者追求資金效率</td>
+                  <td class="px-4 py-2.5 text-emerald-400">權利金（年化看似極高）</td>
+                  <td class="px-4 py-2.5 text-rose-400 font-semibold">跌市 Margin 急升，可能被斬倉 (Margin Call)</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-bold text-sky-300 whitespace-nowrap">Protective Put (保護性認沽)</td>
+                  <td class="px-4 py-2.5">持股 + 買入 Put</td>
+                  <td class="px-4 py-2.5">業績/大選前驚急跌買保險</td>
+                  <td class="px-4 py-2.5 text-emerald-400">無限（扣減保費）</td>
+                  <td class="px-4 py-2.5 text-amber-300">股價平穩時保費會隨時間損耗</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-bold text-indigo-300 whitespace-nowrap">Collar (領口策略)</td>
+                  <td class="px-4 py-2.5">持股 + 買 Put + 賣 Call</td>
+                  <td class="px-4 py-2.5">大賺後鎖利潤、低成本防跌</td>
+                  <td class="px-4 py-2.5 text-emerald-400">封頂於 K<sub>c</sub>（±淨權利金）</td>
+                  <td class="px-4 py-2.5 text-amber-300">放棄上方大升空間，換取低成本鎖底</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-bold text-purple-300 whitespace-nowrap">Stock Repair (比率解套)</td>
+                  <td class="px-4 py-2.5">持股 + 買 1 Call + 賣 2 Call</td>
+                  <td class="px-4 py-2.5">持股被套牢，想低成本回本</td>
+                  <td class="px-4 py-2.5 text-emerald-400">在 K<sub>c</sub> 快速打和解套</td>
+                  <td class="px-4 py-2.5 text-rose-300">上方封頂；無額外下行保護</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-bold text-cyan-300 whitespace-nowrap">The Wheel (飛輪策略)</td>
+                  <td class="px-4 py-2.5">CSP ↔ Covered Call 循環</td>
+                  <td class="px-4 py-2.5">長線睇好、區間上落優質股</td>
+                  <td class="px-4 py-2.5 text-emerald-400">多輪累積權利金 + 波段差價</td>
+                  <td class="px-4 py-2.5 text-rose-300">若基本面永久轉差，容易變「接飛刀」長套</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-amber-950/20 border border-amber-500/30 rounded-xl p-4 space-y-1.5">
+            <div class="font-bold text-amber-300">⚠️ 實戰避坑 1：除息日提早行權風險</div>
+            <p class="text-slate-300 leading-relaxed">美股/港股 <strong>Covered Call</strong> 喺除淨日前夕，如果 Short Call 已經深度價內、時間值低於即將派發嘅股息，買方好可能會提早行權奪取股票同股息。記得提前檢視除息日！</p>
+          </div>
+          <div class="bg-rose-950/20 border border-rose-500/30 rounded-xl p-4 space-y-1.5">
+            <div class="font-bold text-rose-300">⚠️ 實戰避坑 2：Naked Put ≠ 免費午餐</div>
+            <p class="text-slate-300 leading-relaxed">用 20% 保證金賣出 Naked Put，帳面年化回報好似係 Cash-Secured Put 嘅 5 倍，但一旦市況急插，IV 飆升會令期權價格暴漲同保證金要求倍增，極易被券商強制斬倉。</p>
+          </div>
+          <div class="bg-cyan-950/20 border border-cyan-500/30 rounded-xl p-4 space-y-1.5">
+            <div class="font-bold text-cyan-300">💡 實戰避坑 3：飛輪選股最重要</div>
+            <p class="text-slate-300 leading-relaxed">Wheel 策略嘅鐵律：<strong>只對你真心願意長揸 1～3 年、有盈利有護城河嘅龍頭股/指數 ETF 使用</strong>。切勿純粹貪高 IV 而去沽空妖股或業績轉差嘅股票 Put！</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
   <footer class="mt-16 border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 space-y-3">
     <p class="font-medium text-slate-300 flex items-center justify-center gap-1.5 flex-wrap">
       <span class="text-emerald-400 font-bold">期權五部曲互動研究室</span>
@@ -3309,16 +3803,47 @@
             // =========================================================================
       // QUANTITATIVE KERNEL: Risk-to-Reward, Odds (PoP) & Expectancy (EV)
       // =========================================================================
+      // Currency formatting helpers (never outputs "$-0.01")
+      function fmtUsd(val, decimals = 2) {
+        const n = Number(val) || 0;
+        const abs = Math.abs(n);
+        const s = decimals === 0 ? Math.round(abs).toLocaleString() : abs.toFixed(decimals);
+        return (n < 0 ? '-$' : '$') + s;
+      }
+      function fmtSignedUsd(val, decimals = 2) {
+        const n = Number(val) || 0;
+        if (Math.abs(n) < (decimals === 0 ? 0.5 : Math.pow(10, -decimals) / 2)) {
+          return '$' + (decimals === 0 ? '0' : (0).toFixed(decimals));
+        }
+        const abs = Math.abs(n);
+        const s = decimals === 0 ? Math.round(abs).toLocaleString() : abs.toFixed(decimals);
+        return (n > 0 ? '+$' : '-$') + s;
+      }
+      // Deterministic pseudo-random noise seeded by strike (prevents chart jitter)
+      function seededNoise(seed) {
+        const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+        return x - Math.floor(x);
+      }
+
       function computeQuantitativeMetrics(S, T_years, vol, r, q, netCost, isCredit, payoffFn, maxProfit, maxLoss) {
+        const safeLoss = isFinite(maxLoss) && maxLoss > 0 ? maxLoss : S;
         if (T_years <= 0.0001) {
-          const rr = maxLoss > 0 ? (maxProfit / maxLoss) : 0;
-          return { pop: 50.0, ev: 0.0, evRatio: 0.0, rrRatio: rr, riskToReward: maxProfit > 0 ? (maxLoss / maxProfit) : 0 };
+          const pnlAtS = payoffFn(S) - (isCredit ? -netCost : netCost);
+          const rr = (isFinite(maxProfit) && isFinite(maxLoss) && maxLoss > 0) ? (maxProfit / maxLoss) : 0;
+          return {
+            pop: pnlAtS > 0.005 ? 99.9 : (pnlAtS < -0.005 ? 0.1 : 50.0),
+            ev: pnlAtS,
+            evRatio: safeLoss > 0 ? (pnlAtS / safeLoss) * 100 : 0,
+            rrRatio: rr,
+            riskToReward: (isFinite(maxProfit) && maxProfit > 0 && isFinite(maxLoss)) ? (maxLoss / maxProfit) : 0,
+            rewardToRisk: rr
+          };
         }
         const sigmaT = Math.max(0.001, vol * Math.sqrt(T_years));
         const mu = Math.log(S) + (r - q - 0.5 * vol * vol) * T_years;
-        const minS = Math.max(1.0, S * Math.exp(-3.8 * sigmaT));
-        const maxS = S * Math.exp(3.8 * sigmaT);
-        const steps = 150;
+        const minS = Math.max(0.01, S * Math.exp(-4.2 * sigmaT));
+        const maxS = S * Math.exp(4.2 * sigmaT);
+        const steps = 220;
         const dS = (maxS - minS) / steps;
 
         let totP = 0, winP = 0, expPnl = 0;
@@ -3341,9 +3866,9 @@
 
         const pop = totP > 0 ? (winP / totP) * 100 : 50;
         const ev = totP > 0 ? expPnl / totP : 0;
-        const riskToReward = (maxProfit > 0 && maxLoss > 0) ? (maxLoss / maxProfit) : 0;
-        const rewardToRisk = (maxLoss > 0) ? (maxProfit / maxLoss) : 0;
-        const evRatio = maxLoss > 0 ? (ev / maxLoss) * 100 : 0;
+        const riskToReward = (isFinite(maxProfit) && maxProfit > 0 && isFinite(maxLoss) && maxLoss > 0) ? (maxLoss / maxProfit) : 0;
+        const rewardToRisk = (isFinite(maxLoss) && maxLoss > 0 && isFinite(maxProfit)) ? (maxProfit / maxLoss) : 0;
+        const evRatio = safeLoss > 0 ? (ev / safeLoss) * 100 : 0;
 
         return {
           pop: Math.min(99.9, Math.max(0.1, pop)),
@@ -3453,10 +3978,10 @@
           S: 100,
           Kmid: 100,
           width: 8,
-          K1: 85,
-          K2: 95,
-          K3: 105,
-          K4: 115,
+          K1: 100,
+          K2: 100,
+          K3: 100,
+          K4: 100,
           totalDays: 30,
           daysPassed: 0,
           vol: 0.25,
@@ -3496,11 +4021,13 @@
       const navModule3 = document.getElementById('nav-module-3');
       const navModule4 = document.getElementById('nav-module-4');
       const navModule5 = document.getElementById('nav-module-5');
+      const navModule6 = document.getElementById('nav-module-6');
       const mod1Container = document.getElementById('module-1-container');
       const mod2Container = document.getElementById('module-2-container');
       const mod3Container = document.getElementById('module-3-container');
       const mod4Container = document.getElementById('module-4-container');
       const mod5Container = document.getElementById('module-5-container');
+      const mod6Container = document.getElementById('module-6-container');
 
       function switchModule(modNum) {
         appState.activeModule = modNum;
@@ -3508,8 +4035,8 @@
         const setNavClass = (btn, isActive, activeColor) => {
           if (!btn) return;
           btn.className = isActive
-            ? `px-2 sm:px-2.5 py-1.5 text-xs font-bold rounded-lg bg-${activeColor}-600 text-white shadow transition whitespace-nowrap`
-            : 'px-2 sm:px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap';
+            ? `px-2.5 py-1.5 text-xs font-bold rounded-lg bg-${activeColor}-600 text-white shadow transition whitespace-nowrap cursor-pointer flex items-center gap-1`
+            : 'px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap cursor-pointer flex items-center gap-1';
         };
 
         setNavClass(navModule1, modNum === 1, 'sky');
@@ -3517,18 +4044,25 @@
         setNavClass(navModule3, modNum === 3, 'pink');
         setNavClass(navModule4, modNum === 4, 'emerald');
         setNavClass(navModule5, modNum === 5, 'cyan');
+        if (navModule6) {
+          navModule6.className = modNum === 6
+            ? 'px-2.5 py-1.5 text-xs font-bold rounded-lg bg-amber-600 text-white shadow transition whitespace-nowrap cursor-pointer flex items-center gap-1'
+            : 'px-2.5 py-1.5 text-xs font-semibold rounded-lg text-amber-300 hover:text-white transition whitespace-nowrap cursor-pointer flex items-center gap-1';
+        }
 
         if (mod1Container) mod1Container.classList.toggle('hidden', modNum !== 1);
         if (mod2Container) mod2Container.classList.toggle('hidden', modNum !== 2);
         if (mod3Container) mod3Container.classList.toggle('hidden', modNum !== 3);
         if (mod4Container) mod4Container.classList.toggle('hidden', modNum !== 4);
         if (mod5Container) mod5Container.classList.toggle('hidden', modNum !== 5);
+        if (mod6Container) mod6Container.classList.toggle('hidden', modNum !== 6);
 
         if (modNum === 1) updateModule1();
         else if (modNum === 2) updateModule2();
         else if (modNum === 3) updateModule3();
         else if (modNum === 4) updateModule4();
         else if (modNum === 5) updateModule5();
+        else if (modNum === 6 && typeof updateModule6 === 'function') updateModule6();
       }
 
       navModule1.addEventListener('click', () => switchModule(1));
@@ -3536,6 +4070,7 @@
       navModule3.addEventListener('click', () => switchModule(3));
       if (navModule4) navModule4.addEventListener('click', () => switchModule(4));
       if (navModule5) navModule5.addEventListener('click', () => switchModule(5));
+      if (navModule6) navModule6.addEventListener('click', () => switchModule(6));
 
       // =========================================================================
       // MODULE 1 CONTROLLER (Single Option & Greeks)
@@ -3816,7 +4351,7 @@
         descVega.textContent = `IV升1%，期權變 ${posVega >= 0 ? '+' : ''}$${posVega.toFixed(2)}`;
 
         valTheta.textContent = (posTheta >= 0 ? '+' : '') + posTheta.toFixed(3);
-        descTheta.textContent = `每日時間值損耗 ${posTheta >= 0 ? '+' : ''}$${Math.abs(posTheta).toFixed(2)}`;
+        descTheta.textContent = `每日時間值變動 ${fmtSignedUsd(posTheta)}`;
 
         valRho.textContent = (posRho >= 0 ? '+' : '') + posRho.toFixed(3);
         descRho.textContent = `利率升1%，期權變 ${posRho >= 0 ? '+' : ''}$${posRho.toFixed(2)}`;
@@ -3825,18 +4360,19 @@
         valBreakeven.textContent = '$' + breakeven.toFixed(2);
         descBreakeven.textContent = isLong ? (isCall ? '到期需正股高於此價盈利' : '到期需正股低於此價盈利') : '到期獲利平衡界線';
 
-        // Compute Quant metrics for Module 1
-        const m1Payoff = (sVal) => isCall ? Math.max(0, sVal - K) : Math.max(0, K - sVal);
-        const m1MaxLoss = isLong ? bsm.price : 999;
-        const m1MaxProfit = isLong ? (isCall ? 999 : (K - bsm.price)) : bsm.price;
+        // Compute Quant metrics for Module 1 (FIX: apply mult sign for Short positions & exact Put bounds)
+        const m1Payoff = (sVal) => mult * (isCall ? Math.max(0, sVal - K) : Math.max(0, K - sVal));
+        const m1MaxLoss = isLong ? bsm.price : (isCall ? Infinity : Math.max(0, K - bsm.price));
+        const m1MaxProfit = isLong ? (isCall ? Infinity : Math.max(0, K - bsm.price)) : bsm.price;
         const qm1 = computeQuantitativeMetrics(S, T_years, vol, r, q, bsm.price, !isLong, m1Payoff, m1MaxProfit, m1MaxLoss);
+        const safePrice = Math.max(0.01, bsm.price);
 
         if (isLong) {
-          m1ValRR.textContent = isCall ? '1 : ∞' : `1 : ${((K - bsm.price)/bsm.price).toFixed(2)}`;
-          m1DescRR.textContent = isCall ? '無限潛在上行空間' : `回報倍數 ${((K - bsm.price)/bsm.price).toFixed(2)}x`;
+          m1ValRR.textContent = isCall ? '1 : ∞' : `1 : ${(Math.max(0, K - bsm.price)/safePrice).toFixed(2)}`;
+          m1DescRR.textContent = isCall ? '無限潛在上行空間' : `回報倍數 ${(Math.max(0, K - bsm.price)/safePrice).toFixed(2)}x`;
         } else {
-          m1ValRR.textContent = isCall ? '∞ : 1' : `${((K - bsm.price)/bsm.price).toFixed(2)} : 1`;
-          m1DescRR.textContent = isCall ? '賣方承擔無上限風險' : '收益封頂於權利金';
+          m1ValRR.textContent = isCall ? '∞ : 1' : `${(Math.max(0, K - bsm.price)/safePrice).toFixed(2)} : 1`;
+          m1DescRR.textContent = isCall ? '賣方承擔無上限風險' : `最大虧損為權利金 ${(Math.max(0, K - bsm.price)/safePrice).toFixed(2)} 倍`;
         }
 
         m1ValOdds.textContent = qm1.pop.toFixed(1) + '%';
@@ -3851,7 +4387,7 @@
           m1BadgeOdds.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-sky-500/20 text-sky-400';
         }
 
-        m1ValEV.textContent = (qm1.ev >= 0 ? '+' : '') + '$' + qm1.ev.toFixed(2);
+        m1ValEV.textContent = fmtSignedUsd(qm1.ev);
         m1DescEV.textContent = `期望值比率 ${qm1.evRatio >= 0 ? '+' : ''}${qm1.evRatio.toFixed(1)}%`;
         if (qm1.ev >= 0.01) {
           m1BadgeEV.textContent = '+EV 正期望';
@@ -3948,7 +4484,7 @@
             <span class="flex items-center gap-1"><span class="w-3 h-0.5 border-t border-dashed border-purple-400 inline-block"></span> Delta切線</span>
             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 現價 S=$${S}</span>
           `;
-          chartInsightText.innerHTML = `當前曲線在現價點的切線斜率即為 <strong>Delta (${(bsm.delta * mult).toFixed(3)})</strong>；曲線向上彎曲的程度為 <strong>Gamma</strong>。到期日 $T$ 越近，這條實線曲線會逐漸貼緊虛線到期損益折線。`;
+          chartInsightText.innerHTML = `當前曲線在現價點的切線斜率即為 <strong>Delta (${(bsm.delta * mult).toFixed(3)})</strong>；曲線向上彎曲的程度為 <strong>Gamma</strong>。到期日 T 越近，這條實線曲線會逐漸貼緊虛線到期損益折線。`;
         } else if (s.currentTab === 'greeks') {
           const greekColors = {
             delta: { border: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)', name: 'Delta (Δ) 曲線' },
@@ -4442,7 +4978,7 @@
           return {
             price: netPrice,
             payoff: payoff,
-            delta: c2.delta - (-p1.delta),
+            delta: c2.delta - p1.delta,
             gamma: c2.gamma - p1.gamma,
             theta: c2.theta - p1.theta,
             vega: c2.vega - p1.vega,
@@ -4460,7 +4996,7 @@
           return {
             price: netPrice,
             payoff: payoff,
-            delta: c2.delta - c3.delta - (-p1.delta),
+            delta: c2.delta - c3.delta - p1.delta,
             gamma: c2.gamma - c3.gamma - p1.gamma,
             theta: c2.theta - c3.theta - p1.theta,
             vega: c2.vega - c3.vega - p1.vega,
@@ -4518,62 +5054,6 @@
             leg2: c.price * mult,
             leg3: 0
           };
-        } else if (strat === 'straddle') {
-          // Straddle: 同行使價 Call + Put (兩隻腳)
-          K2 = K1;
-          const isLong = s.isCall;
-          const netInit = evInit.price;
-          if (isLong) {
-            isCredit = false; entryCost = Math.max(0.05, netInit); maxLoss = entryCost; maxProfit = 999;
-            breakeven = K1 - entryCost;
-            m2StratBadge.textContent = '⚡ 買入跨式組合 (Long Straddle · 兩隻腳)';
-            m2StratBadge.className = 'text-xs px-2.5 py-1 rounded-full font-bold bg-pink-500/20 text-pink-400 border border-pink-500/30';
-            m2DescLeg1.textContent = `Leg 1: 買入 ${K1} Call (價平)`;
-            m2DescLeg2.textContent = `Leg 2: 買入 ${K1} Put (價平)`;
-            m2MechTitle1.textContent = '雙倍波動率做多 (Vega Long)';
-            m2MechDesc1.textContent = `買入同行使價 $${K1} Call 與 Put。只要正股劇烈暴漲突破 $${(K1 + entryCost).toFixed(2)} 或暴跌破 $${(K1 - entryCost).toFixed(2)}，利潤理論無上限！`;
-            m2MechTitle2.textContent = '雙倍時間耗損 (Theta Decay)';
-            m2MechDesc2.textContent = `若正股死水微瀾橫行於 $${K1} 附近，每日承擔雙重負 Theta 侵蝕。`;
-          } else {
-            isCredit = true; entryCost = Math.max(0.05, -netInit); maxProfit = entryCost; maxLoss = 999;
-            breakeven = K1 - entryCost;
-            m2StratBadge.textContent = '⚡ 賣出跨式組合 (Short Straddle · 兩隻腳)';
-            m2StratBadge.className = 'text-xs px-2.5 py-1 rounded-full font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30';
-            m2DescLeg1.textContent = `Leg 1: 賣出 ${K1} Call (價平收租)`;
-            m2DescLeg2.textContent = `Leg 2: 賣出 ${K1} Put (價平收租)`;
-            m2MechTitle1.textContent = '雙倍時間收租 (Theta Short)';
-            m2MechDesc1.textContent = `賣出同行使價 $${K1} Call 與 Put。收取全部期權金 $${entryCost.toFixed(2)}，只要正股平靜橫盤在打和點之間，全額獲利。`;
-            m2MechTitle2.textContent = '雙向單邊風險';
-            m2MechDesc2.textContent = `若正股出現單邊突破或黑天鵝暴跌，虧損理論無上限。`;
-          }
-        } else if (strat === 'strangle') {
-          // Strangle: OTM Put @ K1 + OTM Call @ K2 (兩隻腳)
-          if (K2 <= K1) K2 = K1 + 10;
-          const isLong = s.isCall;
-          const netInit = evInit.price;
-          if (isLong) {
-            isCredit = false; entryCost = Math.max(0.05, netInit); maxLoss = entryCost; maxProfit = 999;
-            breakeven = K1 - entryCost;
-            m2StratBadge.textContent = '🎯 買入勒式組合 (Long Strangle · 兩隻腳)';
-            m2StratBadge.className = 'text-xs px-2.5 py-1 rounded-full font-bold bg-purple-500/20 text-purple-400 border border-purple-500/30';
-            m2DescLeg1.textContent = `Leg 1: 買入 ${K1} Put (下側價外看跌)`;
-            m2DescLeg2.textContent = `Leg 2: 買入 ${K2} Call (上側價外看漲)`;
-            m2MechTitle1.textContent = '低成本雙向突破';
-            m2MechDesc1.textContent = `建倉成本比 Straddle 便宜，只要正股大跌破 $${(K1 - entryCost).toFixed(2)} 或大漲破 $${(K2 + entryCost).toFixed(2)} 即可獲利無上限。`;
-            m2MechTitle2.textContent = '時間價值耗損較平緩';
-            m2MechDesc2.textContent = `全為價外期權，每日時間價值絕對損耗低於價平跨式。`;
-          } else {
-            isCredit = true; entryCost = Math.max(0.05, -netInit); maxProfit = entryCost; maxLoss = 999;
-            breakeven = K1 - entryCost;
-            m2StratBadge.textContent = '🎯 賣出勒式組合 (Short Strangle · 兩隻腳)';
-            m2StratBadge.className = 'text-xs px-2.5 py-1 rounded-full font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30';
-            m2DescLeg1.textContent = `Leg 1: 賣出 ${K1} Put (下側價外收租)`;
-            m2DescLeg2.textContent = `Leg 2: 賣出 ${K2} Call (上側價外收租)`;
-            m2MechTitle1.textContent = '高勝率雙邊收租';
-            m2MechDesc1.textContent = `在 $${K1} 與 $${K2} 寬廣安全區間內賺取雙倍期權金 $${entryCost.toFixed(2)}，容錯率極高。`;
-            m2MechTitle2.textContent = '尾部黑天鵝風險';
-            m2MechDesc2.textContent = `極端跳空突破安全區間時需及時平倉止損。`;
-          }
         } else if (strat === 'calendar') {
           const farRemainingYears = Math.max(0.0001, t2Years - t1Years);
           if (isCall) {
@@ -4856,24 +5336,81 @@
           }
         }
 
+        const m2UnboundedProfit = maxProfit >= 900;
+        const m2UnboundedLoss = maxLoss >= 900;
         if (isCredit) {
           m2MetricLabelNet.textContent = '開倉淨收入 (Net Credit)';
-          m2ValNet.textContent = '+$' + entryCost.toFixed(2);
+          m2ValNet.textContent = fmtSignedUsd(entryCost);
           m2ValNet.className = 'text-2xl font-bold tracking-tight text-emerald-400 mt-1';
           m2DescNet.textContent = '開倉時帳戶立即收取之權利金';
-          m2ValMaxProfit.textContent = maxProfit >= 900 ? '+$∞ (無限)' : '+$' + maxProfit.toFixed(2);
-          m2ValMaxLoss.textContent = '-$' + maxLoss.toFixed(2);
-          m2ValRR.textContent = maxProfit >= 900 ? '1 : ∞' : (maxLoss > 0 ? `${(maxProfit / maxLoss).toFixed(2)} : 1` : 'N/A');
-          m2ValBreakeven.textContent = '$' + breakeven.toFixed(2);
         } else {
           m2MetricLabelNet.textContent = '開倉淨支出 (Net Debit)';
-          m2ValNet.textContent = '-$' + entryCost.toFixed(2);
+          m2ValNet.textContent = fmtSignedUsd(-entryCost);
           m2ValNet.className = 'text-2xl font-bold tracking-tight text-sky-400 mt-1';
           m2DescNet.textContent = '開倉時需支付之最大風險本金';
-          m2ValMaxProfit.textContent = maxProfit >= 900 ? '+$∞ (無限)' : '+$' + maxProfit.toFixed(2);
-          m2ValMaxLoss.textContent = '-$' + maxLoss.toFixed(2);
-          m2ValRR.textContent = maxProfit >= 900 ? '1 : ∞' : (maxLoss > 0 ? `${(maxProfit / maxLoss).toFixed(2)} : 1` : 'N/A');
-          m2ValBreakeven.textContent = '$' + breakeven.toFixed(2);
+        }
+        m2ValMaxProfit.textContent = m2UnboundedProfit ? '+$∞ (無限)' : fmtSignedUsd(maxProfit);
+        m2ValMaxLoss.textContent = m2UnboundedLoss ? '理論無上限' : fmtSignedUsd(-maxLoss);
+        m2ValBreakeven.textContent = '$' + breakeven.toFixed(2);
+
+        const m2DescRR = document.getElementById('strat-desc-rr');
+        if (m2UnboundedProfit) {
+          m2ValRR.textContent = '1 : ∞';
+          if (m2DescRR) m2DescRR.textContent = '無限潛在上行空間';
+        } else if (m2UnboundedLoss) {
+          m2ValRR.textContent = '∞ : 1';
+          if (m2DescRR) m2DescRR.textContent = '敞口理論無上限風險';
+        } else if (maxLoss > 0 && maxProfit > 0) {
+          if (maxProfit >= maxLoss) {
+            m2ValRR.textContent = `1 : ${(maxProfit / maxLoss).toFixed(2)}`;
+            if (m2DescRR) m2DescRR.textContent = `回報倍數 ${(maxProfit / maxLoss).toFixed(2)}x`;
+          } else {
+            m2ValRR.textContent = `${(maxLoss / maxProfit).toFixed(2)} : 1`;
+            if (m2DescRR) m2DescRR.textContent = `風險是回報的 ${(maxLoss / maxProfit).toFixed(2)} 倍`;
+          }
+        } else {
+          m2ValRR.textContent = 'N/A';
+          if (m2DescRR) m2DescRR.textContent = '視波動率與到期價差';
+        }
+
+        // Compute LIVE Quantitative Metrics (PoP / EV) for Module 2!
+        const m2PayoffFn = (sVal) => evaluateM2(strat, sVal, K1, K2, t1_init_y, t2_init_y, s.vol, s.rate, s.div, s.isCall, K3).payoff;
+        const qm2 = computeQuantitativeMetrics(
+          S, t1_init_y, s.vol, s.rate, s.div, entryCost, isCredit, m2PayoffFn,
+          m2UnboundedProfit ? Infinity : maxProfit,
+          m2UnboundedLoss ? Infinity : maxLoss
+        );
+        const m2ValOdds = document.getElementById('strat-val-odds');
+        const m2BadgeOdds = document.getElementById('strat-badge-odds');
+        const m2ValEV = document.getElementById('strat-val-ev');
+        const m2DescEV = document.getElementById('strat-desc-ev');
+        const m2BadgeEV = document.getElementById('strat-badge-ev');
+        if (m2ValOdds) m2ValOdds.textContent = qm2.pop.toFixed(1) + '%';
+        if (m2BadgeOdds) {
+          if (qm2.pop >= 60) {
+            m2BadgeOdds.textContent = '高勝率';
+            m2BadgeOdds.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-emerald-500/20 text-emerald-400';
+          } else if (qm2.pop <= 40) {
+            m2BadgeOdds.textContent = '低勝率博暴利';
+            m2BadgeOdds.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-amber-500/20 text-amber-400';
+          } else {
+            m2BadgeOdds.textContent = '均衡機率';
+            m2BadgeOdds.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-sky-500/20 text-sky-400';
+          }
+        }
+        if (m2ValEV) m2ValEV.textContent = fmtSignedUsd(qm2.ev);
+        if (m2DescEV) m2DescEV.textContent = `期望盈虧比率 ${qm2.evRatio >= 0 ? '+' : ''}${qm2.evRatio.toFixed(1)}%`;
+        if (m2BadgeEV) {
+          if (qm2.ev >= 0.02) {
+            m2BadgeEV.textContent = '+EV 正期望';
+            m2BadgeEV.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-emerald-500/20 text-emerald-400';
+          } else if (qm2.ev <= -0.02) {
+            m2BadgeEV.textContent = '-EV 負期望';
+            m2BadgeEV.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-rose-500/20 text-rose-400';
+          } else {
+            m2BadgeEV.textContent = '中性期望';
+            m2BadgeEV.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-slate-700 text-slate-300';
+          }
         }
 
         const netTheta = evCurr.theta;
@@ -5470,7 +6007,8 @@
         const tInitY = totalDays / 365;
         const tCurrY = remDays / 365;
 
-        // Ensure ordering K1 <= K2 <= K3 <= K4
+        // Ensure ordering (and lock K2=K1 for Straddle)
+        if (strat === 'straddle') { s.K2 = s.K1; s.K3 = s.K1; s.K4 = s.K1; }
         let K1 = s.K1, K2 = s.K2, K3 = s.K3, K4 = s.K4;
 
         m3TimeLabel.textContent = `持有第 ${daysPassed.toFixed(1)} 天 / 剩餘 ${remDays.toFixed(1)} 天 (共 ${totalDays} 天)`;
@@ -5709,7 +6247,7 @@
         }
 
         // Expectancy Value (EV)
-        m3ValEV.textContent = (qm3.ev >= 0 ? '+' : '') + '$' + qm3.ev.toFixed(2);
+        m3ValEV.textContent = fmtSignedUsd(qm3.ev);
         m3DescEV.textContent = `期望盈虧比率 ${qm3.evRatio >= 0 ? '+' : ''}${qm3.evRatio.toFixed(1)}%`;
         if (qm3.ev >= 0.02) {
           m3BadgeEV.textContent = '+EV 正期望';
@@ -5724,6 +6262,10 @@
 
         const netVega = evCurr.vega;
         m3ValNetVega.textContent = (netVega >= 0 ? '+' : '') + netVega.toFixed(3);
+        const m3DescNetVega = document.getElementById('m3-desc-netvega');
+        if (m3DescNetVega) {
+          m3DescNetVega.textContent = `IV 每升 1% 淨${netVega >= 0 ? '獲利' : '虧損'} ${fmtSignedUsd(netVega)}`;
+        }
         if (netVega > 0.01) {
           m3BadgeVega.textContent = 'Vega 做多 (盼IV飆升)';
           m3BadgeVega.className = 'text-[9px] px-1.5 py-0.5 rounded font-bold bg-pink-500/20 text-pink-400';
@@ -5815,8 +6357,13 @@
             }
           ];
           chartM3.options.scales.y.title.text = '綜合淨損益 P&L ($)';
-          m3ChartTitle.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span><span>四腿複合策略實時損益規圖 (持有第 ${daysPassed.toFixed(1)} 天)</span>`;
-          m3InsightText.innerHTML = `四隻腳實時幾何規圖：K₁=$${K1}, K₂=$${K2}, K₃=$${K3}, K₄=$${K4}。可隨意滑動任一腿觀察非對稱變形！`;
+          const is2Leg = (strat === 'straddle' || strat === 'strangle');
+          m3ChartTitle.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span><span>${is2Leg ? '雙腿' : '四腿'}波動率策略實時損益圖 (持有第 ${daysPassed.toFixed(1)} 天)</span>`;
+          m3InsightText.innerHTML = is2Leg
+            ? (strat === 'straddle'
+                ? `兩隻腳實時損益：同價位 Call & Put @ K₁=$${K1}（打和區間 $${beLower.toFixed(2)} ~ $${beUpper.toFixed(2)}）。`
+                : `兩隻腳實時損益：Put @ K₁=$${K1} + Call @ K₂=$${K2}（打和區間 $${beLower.toFixed(2)} ~ $${beUpper.toFixed(2)}）。`)
+            : `四隻腳實時幾何損益：K₁=$${K1}, K₂=$${K2}, K₃=$${K3}, K₄=$${K4}。可隨意滑動任一腿觀察非對稱變形！`;
         } else if (s.currentTab === 'timestack') {
           chartM3.data.labels = labels;
           chartM3.data.datasets = [
@@ -5925,6 +6472,7 @@
         function setK1(v) {
           if (isNaN(v)) return;
           appState.m3.K1 = v;
+          if (appState.m3.strategy === 'straddle') appState.m3.K2 = v;
           if (v > parseFloat(m3InputK1.max)) m3InputK1.max = Math.ceil(v * 1.2);
           if (v < parseFloat(m3InputK1.min)) m3InputK1.min = Math.max(1, Math.floor(v * 0.8));
           updateModule3();
@@ -5932,6 +6480,7 @@
         function setK2(v) {
           if (isNaN(v)) return;
           appState.m3.K2 = v;
+          if (appState.m3.strategy === 'straddle') appState.m3.K1 = v;
           if (v > parseFloat(m3InputK2.max)) m3InputK2.max = Math.ceil(v * 1.2);
           if (v < parseFloat(m3InputK2.min)) m3InputK2.min = Math.max(1, Math.floor(v * 0.8));
           updateModule3();
@@ -5981,10 +6530,16 @@
 
         m3AutoAlignLegs.addEventListener('click', () => {
           const S = appState.m3.S;
-          appState.m3.K1 = Math.round(S * 0.85);
-          appState.m3.K2 = Math.round(S * 0.95);
-          appState.m3.K3 = Math.round(S * 1.05);
-          appState.m3.K4 = Math.round(S * 1.15);
+          const st = appState.m3.strategy;
+          if (st === 'straddle') {
+            appState.m3.K1 = Math.round(S); appState.m3.K2 = Math.round(S); appState.m3.K3 = Math.round(S); appState.m3.K4 = Math.round(S);
+          } else if (st === 'strangle') {
+            appState.m3.K1 = Math.round(S * 0.95); appState.m3.K2 = Math.round(S * 1.05); appState.m3.K3 = Math.round(S * 1.05); appState.m3.K4 = Math.round(S * 1.05);
+          } else if (st === 'butterfly') {
+            appState.m3.K1 = Math.round(S * 0.90); appState.m3.K2 = Math.round(S); appState.m3.K3 = Math.round(S); appState.m3.K4 = Math.round(S * 1.10);
+          } else {
+            appState.m3.K1 = Math.round(S * 0.85); appState.m3.K2 = Math.round(S * 0.95); appState.m3.K3 = Math.round(S * 1.05); appState.m3.K4 = Math.round(S * 1.15);
+          }
           updateModule3();
         });
 
@@ -6166,7 +6721,10 @@
         const D = s.days;
         const hv = s.hv;
 
-        // Sync inputs
+        // Dynamically rescale Spot slider so $100 US stocks and 25,000 HSI both work smoothly
+        if (S <= 500) { m4InputS.min = 10; m4InputS.max = 500; m4InputS.step = 1; }
+        else if (S <= 5000) { m4InputS.min = 100; m4InputS.max = 10000; m4InputS.step = 10; }
+        else { m4InputS.min = 1000; m4InputS.max = Math.max(40000, Math.ceil(S * 1.5 / 1000) * 1000); m4InputS.step = 50; }
         m4InputS.value = S; m4NumS.value = S;
         m4InputIv.value = (iv * 100).toFixed(1); m4NumIv.value = (iv * 100).toFixed(1);
         m4InputDays.value = Math.min(D, parseFloat(m4InputDays.max)); m4NumDays.value = D;
@@ -6174,7 +6732,7 @@
         m4DispDays.textContent = `${D}天 (${(D/30).toFixed(1)}個月)`;
         m4TitleCustomDays.textContent = `自選 ${D} 天預測範圍 (√D/365)`;
 
-        // 1. Monthly Expected Move (Slide 50 formula a: IV / sqrt(12))
+        // 1. Monthly Expected Move (IV / √12)
         const monthVol = iv / Math.sqrt(12);
         const monthMove1SD = S * monthVol;
         const m1Low = S - monthMove1SD;
@@ -6200,18 +6758,19 @@
         m4DescC1sd.textContent = `預期波動: ±${Math.round(customMove1SD).toLocaleString()} 點 (±${(customVol * 100).toFixed(2)}%)`;
         m4ValC3sd.textContent = `${Math.round(c3Low).toLocaleString()} ~ ${Math.round(c3High).toLocaleString()}`;
 
-        // 3. Daily Expected Move (Rule of 16: IV / sqrt(365))
-        const dailyVol = iv / Math.sqrt(365);
-        const dailyMove = S * dailyVol;
-        m4ValDaily.textContent = `±${Math.round(dailyMove * 10) / 10} 點`;
-        m4DescDaily.textContent = `每日標準差: ±${(dailyVol * 100).toFixed(2)}% (Rule of 16)`;
-        m4ValDailyRange.textContent = `${Math.round(S - dailyMove).toLocaleString()} ~ ${Math.round(S + dailyMove).toLocaleString()}`;
+        // 3. Daily Expected Move: Trading day (Rule of 16: IV / 16 ≈ IV / sqrt(252)) & Calendar day (IV / sqrt(365))
+        const dailyVolTrading = iv / 16;
+        const dailyVolCal = iv / Math.sqrt(365);
+        const dailyMove = S * dailyVolTrading;
+        m4ValDaily.textContent = `±${(Math.round(dailyMove * 100) / 100).toLocaleString()} 點`;
+        m4DescDaily.textContent = `交易日 (Rule of 16: IV/16) ±${(dailyVolTrading * 100).toFixed(2)}% · 日曆日 ±${(dailyVolCal * 100).toFixed(2)}%`;
+        m4ValDailyRange.textContent = `${(S < 500 ? (S - dailyMove).toFixed(2) : Math.round(S - dailyMove).toLocaleString())} ~ ${(S < 500 ? (S + dailyMove).toFixed(2) : Math.round(S + dailyMove).toLocaleString())}`;
 
         // 4. Strategy recommendations
         m4GuidePut.textContent = `≤ ${Math.round(c2Low).toLocaleString()}`;
         m4GuideCall.textContent = `≥ ${Math.round(c2High).toLocaleString()}`;
 
-        // HV vs IV relationship (Slide 19)
+        // HV vs IV relationship 
         if (iv > hv * 1.1) {
           m4DescHviv.textContent = `IV (${(iv*100).toFixed(1)}%) 顯著高於 HV (${(hv*100).toFixed(1)}%)：市場預期未來波動大增，期權定價昂貴，適宜作為賣方 (Credit Spread / Iron Condor)。`;
         } else if (iv < hv * 0.9) {
@@ -6223,7 +6782,7 @@
         // Render Chart 4
         if (!chartM4) return;
         if (s.currentTab === 'bell') {
-          // Render Normal Bell Curve (Gaussian) exactly matching Slide 50
+          // Render Normal Bell Curve (Gaussian) 
           const minP = Math.max(1, S - 3.5 * customMove1SD);
           const maxP = S + 3.5 * customMove1SD;
           const steps = 70;
@@ -6248,6 +6807,8 @@
 
           chartM4.options.scales.x.title.text = `標的資產價格 ($) · 中心現價: ${S.toLocaleString()}`;
           chartM4.options.scales.y.title.text = '正態分佈機率密度 (Probability Density)';
+          chartM4.options.scales.y.min = 0;
+          chartM4.options.scales.y.max = 0.44;
           chartM4.data.labels = labels;
           chartM4.data.datasets = [
             {
@@ -6303,6 +6864,9 @@
 
           chartM4.options.scales.x.title.text = '持有時間天數 (Days Ahead)';
           chartM4.options.scales.y.title.text = '價格擴散上下軌界線 ($)';
+          const conePad = Math.max(1, Math.round(2.3 * customMove1SD));
+          chartM4.options.scales.y.min = Math.max(0, Math.floor(S - conePad));
+          chartM4.options.scales.y.max = Math.ceil(S + conePad);
           chartM4.data.labels = labels;
           chartM4.data.datasets = [
             { label: '+2 SD 擴散上軌 (95.4%)', data: upper2SD, borderColor: '#ef4444', borderDash: [4, 4], borderWidth: 2, pointRadius: 0, fill: false },
@@ -6311,7 +6875,7 @@
             { label: '-1 SD 擴散下軌 (68.2%)', data: lower1SD, borderColor: '#10b981', borderWidth: 2, pointRadius: 0, fill: false },
             { label: '-2 SD 擴散下軌 (95.4%)', data: lower2SD, borderColor: '#ef4444', borderDash: [4, 4], borderWidth: 2, pointRadius: 0, fill: false }
           ];
-          m4ChartInsight.innerHTML = `未來價格擴散喇叭口：隨著持有時間由 0 天推進至 ${D} 天，價格不確定性以 $\sqrt{t}$ 曲線呈現漏斗狀向外擴展，展示長短天數風險溢價的本質。`;
+          m4ChartInsight.innerHTML = `未來價格擴散喇叭口：隨著持有時間由 0 天推進至 ${D} 天，價格不確定性以 √t 曲線呈現漏斗狀向外擴展，展示長短天數風險溢價的本質。`;
         }
 
         chartM4.update();
@@ -6514,15 +7078,21 @@
         }
 
         m5ValPcr.textContent = pcr.toFixed(2);
-        if (pcr > 1.6) {
-          m5BadgePcr.textContent = '極度恐慌 (反轉看多)';
+        if (pcr >= 1.5) {
+          m5BadgePcr.textContent = '極度恐慌 (≥1.5 · 反轉看多)';
           m5BadgePcr.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-rose-500/20 text-rose-400';
-        } else if (pcr < 0.65) {
-          m5BadgePcr.textContent = '極度狂熱 (見頂預警)';
-          m5BadgePcr.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-amber-500/20 text-amber-400';
-        } else {
-          m5BadgePcr.textContent = '均衡健康 (1.0~1.3)';
+        } else if (pcr >= 1.3) {
+          m5BadgePcr.textContent = '偏空謹慎 (1.3~1.5)';
+          m5BadgePcr.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-orange-500/20 text-orange-300';
+        } else if (pcr >= 0.85) {
+          m5BadgePcr.textContent = '均衡健康 (0.85~1.3)';
           m5BadgePcr.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-cyan-500/20 text-cyan-400';
+        } else if (pcr >= 0.65) {
+          m5BadgePcr.textContent = '偏多樂觀 (0.65~0.85)';
+          m5BadgePcr.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-emerald-500/20 text-emerald-300';
+        } else {
+          m5BadgePcr.textContent = '極度狂熱 (<0.65 · 見頂預警)';
+          m5BadgePcr.className = 'text-[9px] px-1.5 py-0.2 rounded font-bold bg-amber-500/20 text-amber-400';
         }
 
         m5ValCallwall.textContent = `$${callWall.toLocaleString()}`;
@@ -6551,7 +7121,7 @@
         // Update strategy descriptions
         m5Strat1Desc.textContent = `Max Pain 落在 $${maxPain.toLocaleString()}。若結算日前現價偏離過遠，造市商有強大動力維持 Delta 中性將價格推向 $${maxPain.toLocaleString()}。`;
         m5Strat2Desc.textContent = `Put Wall ($${putWall.toLocaleString()}) 與 Call Wall ($${callWall.toLocaleString()}) 為市場最強護城河。建議在兩牆外側開立 Iron Condor 或 Credit Spread。`;
-        m5Strat3Desc.textContent = `當前偵測到主力異動掃單比率為 ${uoaRatio.toFixed(1)}x (門檻 3.0x)。聰明錢通常在大行情啟動前集中下注。`;
+        m5Strat3Desc.textContent = `當前 Vol/OI 異動比率為 ${uoaRatio.toFixed(1)}x（${uoaRatio >= 3.0 ? '已觸發 ≥3.0x 異常掃單警報' : '低於 3.0x 警報線，屬常態換手'}）。聰明錢通常在大行情啟動前集中下注。`;
         m5Strat4Desc.textContent = `當前未平倉 PCR 為 ${pcr.toFixed(2)}。${pcr > 1.5 ? '市場悲觀過度，空頭回補軋空機率極高！' : (pcr < 0.7 ? '市場無防備，提防主力獲利了結砸盤！' : '情緒處於健康常態分佈。')}`;
 
         // Render Chart 5: Open Interest by Strike Bar Chart
@@ -6567,8 +7137,8 @@
           labels.push(k);
           
           // Generate realistic OI peak around Wall strikes
-          let cOI = 2000 * Math.exp(-Math.pow((k - callWall) / (2 * stepK), 2)) + 500 * Math.random();
-          let pOI = 2000 * Math.exp(-Math.pow((k - putWall) / (2 * stepK), 2)) * pcr + 500 * Math.random();
+          let cOI = 2000 * Math.exp(-Math.pow((k - callWall) / (2 * stepK), 2)) + 500 * seededNoise(k * 1.13);
+          let pOI = 2000 * Math.exp(-Math.pow((k - putWall) / (2 * stepK), 2)) * pcr + 500 * seededNoise(k * 2.71);
           
           if (k === callWall) cOI += 3500;
           if (k === putWall) pOI += 3500 * pcr;
@@ -6710,22 +7280,902 @@
         });
       }
 
+      // =========================================================================
+      // MODULE 6: STOCK + OPTION HYBRID STRATEGIES & WHEEL LIFECYCLE SIMULATOR
+      // =========================================================================
+      const m6ChartEl = document.getElementById('m6Chart');
+      const wheelChartEl = document.getElementById('wheelChart');
+      const ctxM6 = m6ChartEl ? m6ChartEl.getContext('2d') : null;
+      const ctxWheel = wheelChartEl ? wheelChartEl.getContext('2d') : null;
+      let chartM6 = null;
+      let chartWheel = null;
+
+      appState.m6 = {
+        strategy: 'cc', // cc, csp, naked-put, pp, collar, repair, wheel
+        mult: 100,
+        S: 100,
+        cost: 100,
+        Kp: 95,
+        Kc: 105,
+        Kr: 100,
+        marginPct: 20,
+        dte: 30,
+        iv: 0.30,
+        daysPassed: 0,
+        rate: 0.045,
+        div: 0.0,
+        currentTab: 'pnl', // pnl, decay, greeks
+        selectedGreek: 'delta',
+        // Wheel lifecycle state
+        wheel: {
+          phase: 'csp', // 'csp' | 'cc'
+          round: 1,
+          spot: 100,
+          strike: 95,
+          dte: 30,
+          iv: 0.32,
+          holdingStock: false,
+          stockBuyPrice: 0,
+          totalPrem: 0,      // per share
+          realizedStockPnl: 0, // per share
+          totalDays: 0,
+          ledger: []         // { round, action, strike, result, premPerShare, adjBasis, totalPnlPerShare }
+        }
+      };
+
+      const m6StratBtns = document.querySelectorAll('.m6-strat-btn');
+      const m6MultBtns = document.querySelectorAll('.m6-mult-btn');
+      const m6StratBadge = document.getElementById('m6-strat-badge');
+      const m6KpiGrid = document.getElementById('m6-kpi-grid');
+      const m6StdWrap = document.getElementById('m6-standard-workspace');
+      const m6WheelWrap = document.getElementById('m6-wheel-workspace');
+
+      const m6InputS = document.getElementById('m6-input-S');
+      const m6NumS = document.getElementById('m6-num-S');
+      const m6CostWrap = document.getElementById('m6-cost-wrap');
+      const m6InputCost = document.getElementById('m6-input-cost');
+      const m6NumCost = document.getElementById('m6-num-cost');
+      const m6KpWrap = document.getElementById('m6-kp-wrap');
+      const m6InputKp = document.getElementById('m6-input-kp');
+      const m6NumKp = document.getElementById('m6-num-kp');
+      const m6LblKp = document.getElementById('m6-lbl-kp');
+      const m6KcWrap = document.getElementById('m6-kc-wrap');
+      const m6InputKc = document.getElementById('m6-input-kc');
+      const m6NumKc = document.getElementById('m6-num-kc');
+      const m6LblKc = document.getElementById('m6-lbl-kc');
+      const m6KrWrap = document.getElementById('m6-kr-wrap');
+      const m6InputKr = document.getElementById('m6-input-kr');
+      const m6NumKr = document.getElementById('m6-num-kr');
+      const m6MarginWrap = document.getElementById('m6-margin-wrap');
+      const m6InputMargin = document.getElementById('m6-input-margin');
+      const m6DispMargin = document.getElementById('m6-disp-margin');
+      const m6InputDte = document.getElementById('m6-input-dte');
+      const m6DispDte = document.getElementById('m6-disp-dte');
+      const m6InputIv = document.getElementById('m6-input-iv');
+      const m6DispIv = document.getElementById('m6-disp-iv');
+      const m6InputPassed = document.getElementById('m6-input-passed');
+      const m6DispPassed = document.getElementById('m6-disp-passed');
+      const m6BtnZeroCollar = document.getElementById('m6-btn-zero-collar');
+      const m6BtnReset = document.getElementById('m6-btn-reset');
+
+      const m6LblNet = document.getElementById('m6-lbl-net');
+      const m6ValNet = document.getElementById('m6-val-net');
+      const m6DescNet = document.getElementById('m6-desc-net');
+      const m6LblBasis = document.getElementById('m6-lbl-basis');
+      const m6ValBasis = document.getElementById('m6-val-basis');
+      const m6DescBasis = document.getElementById('m6-desc-basis');
+      const m6ValYield = document.getElementById('m6-val-yield');
+      const m6DescYield = document.getElementById('m6-desc-yield');
+      const m6ValMaxP = document.getElementById('m6-val-maxp');
+      const m6DescMaxP = document.getElementById('m6-desc-maxp');
+      const m6ValMaxL = document.getElementById('m6-val-maxl');
+      const m6DescMaxL = document.getElementById('m6-desc-maxl');
+      const m6ValCap = document.getElementById('m6-val-cap');
+      const m6DescCap = document.getElementById('m6-desc-cap');
+      const m6ValPop = document.getElementById('m6-val-pop');
+      const m6DescPop = document.getElementById('m6-desc-pop');
+      const m6ValDelta = document.getElementById('m6-val-delta');
+      const m6DescDelta = document.getElementById('m6-desc-delta');
+
+      const m6MechTitle = document.getElementById('m6-mech-title');
+      const m6MechBody = document.getElementById('m6-mech-body');
+      const m6ChartInsight = document.getElementById('m6-chart-insight');
+      const m6LegBreakdown = document.getElementById('m6-leg-breakdown');
+      const m6TabPnl = document.getElementById('m6-tab-pnl');
+      const m6TabDecay = document.getElementById('m6-tab-decay');
+      const m6TabGreeks = document.getElementById('m6-tab-greeks');
+      const m6GreekSel = document.getElementById('m6-greek-sel');
+      const m6GBtns = document.querySelectorAll('.m6-g-btn');
+
+      function initChartM6() {
+        if (!ctxM6) return;
+        chartM6 = new Chart(ctxM6, {
+          type: 'line',
+          data: { labels: [], datasets: [] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: true, position: 'top', labels: { color: '#cbd5e1', font: { size: 11 } } },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.96)',
+                titleColor: '#f8fafc',
+                bodyColor: '#cbd5e1',
+                borderColor: '#334155',
+                borderWidth: 1,
+                padding: 10,
+                callbacks: {
+                  title: (items) => items.length ? `到期正股價: $${items[0].label}` : '',
+                  label: (ctx) => {
+                    const v = ctx.parsed.y;
+                    if (v === null || v === undefined) return '';
+                    if (appState.m6.currentTab === 'greeks') {
+                      return `${ctx.dataset.label}: ${v >= 0 ? '+' : ''}${v.toFixed(3)}`;
+                    }
+                    return `${ctx.dataset.label}: ${fmtSignedUsd(v, Math.abs(v) >= 100 ? 0 : 2)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: 'rgba(51, 65, 85, 0.35)' },
+                ticks: { color: '#94a3b8', maxTicksLimit: 11 },
+                title: { display: true, text: '正股價格 S ($)', color: '#64748b', font: { size: 11 } }
+              },
+              y: {
+                grid: { color: 'rgba(51, 65, 85, 0.35)' },
+                ticks: { color: '#94a3b8' },
+                title: { display: true, text: '總損益 P&L ($)', color: '#64748b', font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      function initChartWheel() {
+        if (!ctxWheel) return;
+        chartWheel = new Chart(ctxWheel, {
+          type: 'line',
+          data: { labels: ['起點'], datasets: [] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: true, position: 'top', labels: { color: '#cbd5e1', font: { size: 11 } } },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.96)',
+                borderColor: '#334155',
+                borderWidth: 1,
+                padding: 8
+              }
+            },
+            scales: {
+              x: { grid: { color: 'rgba(51,65,85,0.3)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+              y: { grid: { color: 'rgba(51,65,85,0.3)' }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // Evaluates per-share P&L (relative to entry) and net Greeks for hybrid strategies
+      function evalHybrid(strat, sVal, tYears, cfg) {
+        const { cost, Kp, Kc, Kr, iv, rate, div } = cfg;
+        const cK = calculateBSM(sVal, Kc, tYears, iv, rate, div, true);
+        const pK = calculateBSM(sVal, Kp, tYears, iv, rate, div, false);
+        const cR = calculateBSM(sVal, Kr, tYears, iv, rate, div, true);
+
+        const cK0 = calculateBSM(cfg.S, Kc, cfg.tInitY, iv, rate, div, true);
+        const pK0 = calculateBSM(cfg.S, Kp, cfg.tInitY, iv, rate, div, false);
+        const cR0 = calculateBSM(cfg.S, Kr, cfg.tInitY, iv, rate, div, true);
+
+        if (strat === 'cc') {
+          // +Stock (cost) - Call(Kc)
+          const netOpt = cK0.price; // credit per share
+          const pnl = (sVal - cost) + (netOpt - cK.price);
+          const expPnl = (sVal - cost) + (netOpt - Math.max(0, sVal - Kc));
+          return { pnl, expPnl, netOpt, stockPnl: sVal - cost, delta: 1 - cK.delta, gamma: -cK.gamma, theta: -cK.theta, vega: -cK.vega };
+        }
+        if (strat === 'csp' || strat === 'naked-put') {
+          // -Put(Kp)
+          const netOpt = pK0.price; // credit per share
+          const pnl = netOpt - pK.price;
+          const expPnl = netOpt - Math.max(0, Kp - sVal);
+          return { pnl, expPnl, netOpt, stockPnl: sVal - cfg.S, delta: -pK.delta, gamma: -pK.gamma, theta: -pK.theta, vega: -pK.vega };
+        }
+        if (strat === 'pp') {
+          // +Stock (cost) + Put(Kp)
+          const netOpt = -pK0.price; // debit
+          const pnl = (sVal - cost) + (pK.price - pK0.price);
+          const expPnl = (sVal - cost) + (Math.max(0, Kp - sVal) - pK0.price);
+          return { pnl, expPnl, netOpt, stockPnl: sVal - cost, delta: 1 + pK.delta, gamma: pK.gamma, theta: pK.theta, vega: pK.vega };
+        }
+        if (strat === 'collar') {
+          // +Stock (cost) + Put(Kp) - Call(Kc)
+          const netOpt = cK0.price - pK0.price; // + credit, - debit
+          const pnl = (sVal - cost) + (pK.price - cK.price) + netOpt;
+          const expPnl = (sVal - cost) + (Math.max(0, Kp - sVal) - Math.max(0, sVal - Kc)) + netOpt;
+          return { pnl, expPnl, netOpt, stockPnl: sVal - cost, delta: 1 + pK.delta - cK.delta, gamma: pK.gamma - cK.gamma, theta: pK.theta - cK.theta, vega: pK.vega - cK.vega };
+        }
+        if (strat === 'repair') {
+          // +Stock (cost) + 1 Call(Kr) - 2 Call(Kc)
+          const netOpt = (2 * cK0.price) - cR0.price;
+          const pnl = (sVal - cost) + (cR.price - 2 * cK.price) + netOpt;
+          const expPnl = (sVal - cost) + (Math.max(0, sVal - Kr) - 2 * Math.max(0, sVal - Kc)) + netOpt;
+          return { pnl, expPnl, netOpt, stockPnl: sVal - cost, delta: 1 + cR.delta - 2 * cK.delta, gamma: cR.gamma - 2 * cK.gamma, theta: cR.theta - 2 * cK.theta, vega: cR.vega - 2 * cK.vega };
+        }
+        return { pnl: 0, expPnl: 0, netOpt: 0, stockPnl: 0, delta: 0, gamma: 0, theta: 0, vega: 0 };
+      }
+
+      function rescaleM6Slider(el, val) {
+        if (!el) return;
+        if (val > parseFloat(el.max) * 0.9) el.max = Math.ceil(val * 1.5);
+        if (val < parseFloat(el.min) * 1.1 && val > 1) el.min = Math.max(1, Math.floor(val * 0.5));
+      }
+
+      function updateModule6() {
+        const s = appState.m6;
+        const strat = s.strategy;
+        const isWheel = strat === 'wheel';
+
+        if (m6KpiGrid) m6KpiGrid.classList.toggle('hidden', isWheel);
+        if (m6StdWrap) m6StdWrap.classList.toggle('hidden', isWheel);
+        if (m6WheelWrap) m6WheelWrap.classList.toggle('hidden', !isWheel);
+
+        // Update multiplier pills
+        m6MultBtns.forEach(btn => {
+          const active = parseInt(btn.dataset.m6mult, 10) === s.mult;
+          btn.className = active
+            ? 'm6-mult-btn px-2 py-1 rounded bg-amber-600 text-white font-bold transition'
+            : 'm6-mult-btn px-2 py-1 rounded text-slate-400 hover:text-white transition';
+        });
+
+        // Strategy buttons highlight
+        const stratMeta = {
+          'cc': { badge: '🏠 備兌認購 (Covered Call)', color: 'amber' },
+          'csp': { badge: '💰 現金接貨 (Cash-Secured Put)', color: 'emerald' },
+          'naked-put': { badge: '⚠️ 裸賣接貨 (Naked Short Put)', color: 'rose' },
+          'pp': { badge: '🛡️ 保護認沽 (Protective Put)', color: 'sky' },
+          'collar': { badge: '🔒 領口對沖 (Collar)', color: 'indigo' },
+          'repair': { badge: '🔧 比率解套 (Stock Repair)', color: 'purple' },
+          'wheel': { badge: '🎡 飛輪循環 (The Wheel Simulator)', color: 'cyan' }
+        };
+        const meta = stratMeta[strat];
+        m6StratBtns.forEach(btn => {
+          const bStrat = btn.dataset.m6strat;
+          const bCol = stratMeta[bStrat].color;
+          btn.className = (bStrat === strat)
+            ? `m6-strat-btn text-left p-2.5 rounded-xl bg-${bCol}-950/70 border-2 border-${bCol}-500 text-white shadow-lg transition cursor-pointer`
+            : `m6-strat-btn text-left p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-${bCol}-500/60 text-slate-300 hover:text-white transition cursor-pointer`;
+        });
+        if (m6StratBadge) {
+          m6StratBadge.textContent = meta.badge;
+          m6StratBadge.className = `text-xs px-2.5 py-1 rounded-full font-bold bg-${meta.color}-500/20 text-${meta.color}-300 border border-${meta.color}-500/30`;
+        }
+
+        if (isWheel) {
+          updateWheelUI();
+          return;
+        }
+
+        // Visibility of controls
+        const hasStock = strat === 'cc' || strat === 'pp' || strat === 'collar' || strat === 'repair';
+        const hasKp = strat === 'csp' || strat === 'naked-put' || strat === 'pp' || strat === 'collar';
+        const hasKc = strat === 'cc' || strat === 'collar' || strat === 'repair';
+        if (m6CostWrap) m6CostWrap.classList.toggle('hidden', !hasStock);
+        if (m6KpWrap) m6KpWrap.classList.toggle('hidden', !hasKp);
+        if (m6KcWrap) m6KcWrap.classList.toggle('hidden', !hasKc);
+        if (m6KrWrap) m6KrWrap.classList.toggle('hidden', strat !== 'repair');
+        if (m6MarginWrap) m6MarginWrap.classList.toggle('hidden', strat !== 'naked-put');
+        if (m6BtnZeroCollar) m6BtnZeroCollar.classList.toggle('hidden', strat !== 'collar');
+
+        if (m6LblKp) {
+          if (strat === 'csp' || strat === 'naked-put') m6LblKp.innerHTML = '<span class="text-rose-400 font-mono">K<sub>p</sub></span> Short Put 行使價 (接貨價)';
+          else m6LblKp.innerHTML = '<span class="text-rose-400 font-mono">K<sub>p</sub></span> Long Put 行使價 (保險鎖底價)';
+        }
+        if (m6LblKc) {
+          if (strat === 'repair') m6LblKc.innerHTML = '<span class="text-sky-400 font-mono">K<sub>c</sub></span> 賣出 2 張 Call 行使價 (目標回本價)';
+          else m6LblKc.innerHTML = '<span class="text-sky-400 font-mono">K<sub>c</sub></span> Short Call 行使價 (封頂收租價)';
+        }
+
+        // Enforce repair strike ordering gently
+        if (strat === 'repair' && s.Kc <= s.Kr) s.Kc = s.Kr + 5;
+        if (strat === 'collar' && s.Kc <= s.Kp) s.Kc = s.Kp + 5;
+
+        // Sync inputs
+        ['S', 'cost', 'Kp', 'Kc', 'Kr'].forEach(k => {
+          const sl = document.getElementById('m6-input-' + (k === 'S' ? 'S' : k.toLowerCase()));
+          const nm = document.getElementById('m6-num-' + (k === 'S' ? 'S' : k.toLowerCase()));
+          rescaleM6Slider(sl, s[k]);
+          if (sl && document.activeElement !== sl) sl.value = s[k];
+          if (nm && document.activeElement !== nm) nm.value = s[k];
+        });
+        m6InputDte.value = s.dte; m6DispDte.textContent = `${s.dte}天`;
+        m6InputIv.value = Math.round(s.iv * 100); m6DispIv.textContent = `${Math.round(s.iv * 100)}%`;
+        m6InputMargin.value = s.marginPct; m6DispMargin.textContent = `${s.marginPct}%`;
+        m6InputPassed.max = s.dte;
+        if (s.daysPassed > s.dte) s.daysPassed = s.dte;
+        m6InputPassed.value = s.daysPassed;
+        const remDays = Math.max(0.01, s.dte - s.daysPassed);
+        m6DispPassed.textContent = `第 ${s.daysPassed.toFixed(1)} 天 / 剩 ${remDays.toFixed(1)} 天`;
+
+        const tInitY = Math.max(0.0001, s.dte / 365);
+        const tCurrY = Math.max(0.0001, remDays / 365);
+        const cfg = { S: s.S, cost: s.cost, Kp: s.Kp, Kc: s.Kc, Kr: s.Kr, iv: s.iv, rate: s.rate, div: s.div, tInitY };
+
+        const evNow = evalHybrid(strat, s.S, tCurrY, cfg);
+        const ev0 = evalHybrid(strat, s.S, tInitY, cfg);
+        const mult = s.mult;
+        const netOpt = ev0.netOpt; // per share (+ credit, - debit)
+        const netOptTot = netOpt * mult;
+
+        // Calculate KPI metrics per strategy
+        let basis = 0, basisNote = '', capReq = 0, capNote = '', maxP = 0, maxPNote = '', maxL = 0, maxLNote = '', bePrice = 0, staticRet = 0;
+        let mechTitle = '', mechHtml = '', legCards = [];
+        const cK0 = calculateBSM(s.S, s.Kc, tInitY, s.iv, s.rate, s.div, true).price;
+        const pK0 = calculateBSM(s.S, s.Kp, tInitY, s.iv, s.rate, s.div, false).price;
+        const cR0 = calculateBSM(s.S, s.Kr, tInitY, s.iv, s.rate, s.div, true).price;
+
+        if (strat === 'cc') {
+          basis = Math.max(0, s.cost - netOpt);
+          const discPct = s.cost > 0 ? ((netOpt / s.cost) * 100) : 0;
+          basisNote = `較持股成本降 ${discPct.toFixed(2)}%`;
+          capReq = Math.max(0, s.S - netOpt) * mult;
+          capNote = `含 ${mult} 股（扣減權利金）`;
+          maxP = ((s.Kc - s.cost) + netOpt) * mult;
+          maxPNote = `正股升 ≥ $${s.Kc} 封頂`;
+          maxL = basis * mult;
+          maxLNote = `極端跌至 $0`;
+          bePrice = basis;
+          staticRet = capReq > 0 ? (netOptTot / capReq) * 100 : 0;
+          mechTitle = '🏠 Covered Call（備兌認購 / 持股收租）';
+          mechHtml = `
+            <div>• <strong>最適合</strong>：已持有正股、認為短期只會橫行或微升，想賺額外權利金現金流。</div>
+            <div>• <strong>好處</strong>：即時入袋 ${fmtSignedUsd(netOpt)}/股，將有效成本降至 <strong>$${basis.toFixed(2)}</strong>（下跌緩衝 ${discPct.toFixed(1)}%）。</div>
+            <div>• <strong>缺點</strong>：股價暴漲升破 $${s.Kc} 會被行權賣出，放棄上方額外升幅；大跌時仍有正股虧損風險。</div>`;
+          legCards = [
+            { title: `持有正股 (${mult} 股)`, val: `$${(s.cost * mult).toLocaleString()}`, sub: `成本 $${s.cost.toFixed(2)} / 股`, cls: 'text-amber-300' },
+            { title: `賣出 Call @ $${s.Kc}`, val: fmtSignedUsd(cK0 * mult, 0), sub: `+$${cK0.toFixed(2)} / 股 (收租)`, cls: 'text-emerald-400' },
+            { title: '被 Call 走最高回報', val: `${fmtSignedUsd(maxP, 0)}`, sub: `總報酬 ${((maxP / Math.max(1, s.cost * mult)) * 100).toFixed(2)}%`, cls: 'text-cyan-300' }
+          ];
+        } else if (strat === 'csp') {
+          basis = Math.max(0, s.Kp - netOpt);
+          const discPct = s.S > 0 ? (((s.S - basis) / s.S) * 100) : 0;
+          basisNote = `較現價折讓 ${discPct.toFixed(2)}%`;
+          capReq = s.Kp * mult;
+          capNote = `全額現金擔保 (${mult} 股 × $${s.Kp})`;
+          maxP = netOptTot;
+          maxPNote = `到期 ≥ $${s.Kp} 全收租`;
+          maxL = basis * mult;
+          maxLNote = `接貨後跌至 $0`;
+          bePrice = basis;
+          staticRet = capReq > 0 ? (netOptTot / capReq) * 100 : 0;
+          mechTitle = '💰 Cash-Secured Put（現金擔保接貨）';
+          mechHtml = `
+            <div>• <strong>最適合</strong>：本身想以 <strong>$${s.Kp}</strong> 低位買入心水股，寧願「收住租等接貨」。</div>
+            <div>• <strong>好處</strong>：未跌破就白賺 ${fmtSignedUsd(netOpt)}/股；跌破就以實質成本 <strong>$${basis.toFixed(2)}</strong>（折讓 ${discPct.toFixed(1)}%）折價建倉。</div>
+            <div>• <strong>缺點</strong>：需鎖住 $${capReq.toLocaleString()} 現金；遇黑天鵝急跌仍須以 $${s.Kp} 履約接貨。</div>`;
+          legCards = [
+            { title: '現金擔保儲備', val: `$${capReq.toLocaleString()}`, sub: `100% 覆蓋接貨資金`, cls: 'text-sky-300' },
+            { title: `賣出 Put @ $${s.Kp}`, val: fmtSignedUsd(pK0 * mult, 0), sub: `+$${pK0.toFixed(2)} / 股 (收租)`, cls: 'text-emerald-400' },
+            { title: '若被行權實際成本', val: `$${basis.toFixed(2)}`, sub: `安全緩衝 ${(s.S - basis).toFixed(2)} (${discPct.toFixed(1)}%)`, cls: 'text-amber-300' }
+          ];
+        } else if (strat === 'naked-put') {
+          basis = Math.max(0, s.Kp - netOpt);
+          const discPct = s.S > 0 ? (((s.S - basis) / s.S) * 100) : 0;
+          basisNote = `較現價折讓 ${discPct.toFixed(2)}%`;
+          const marginBase = Math.max(s.Kp * (s.marginPct / 100), netOpt);
+          capReq = marginBase * mult;
+          capNote = `${s.marginPct}% 保證金（槓桿 ${(s.Kp / marginBase).toFixed(1)}x）`;
+          maxP = netOptTot;
+          maxPNote = `到期 ≥ $${s.Kp} 全收租`;
+          maxL = basis * mult;
+          maxLNote = `實質曝險遠大於保證金！`;
+          bePrice = basis;
+          staticRet = capReq > 0 ? (netOptTot / capReq) * 100 : 0;
+          const cspYield = (s.Kp > 0) ? ((netOpt / s.Kp) * 100 * (365 / s.dte)) : 0;
+          mechTitle = '⚠️ Naked Short Put（無擔保裸賣 Put · 高槓桿）';
+          mechHtml = `
+            <div>• <strong>資金效率 vs 真實風險</strong>：用 ${s.marginPct}% 保證金年化回報看似 <strong>${(staticRet * 365 / s.dte).toFixed(1)}%</strong>（對比 CSP 的 ${cspYield.toFixed(1)}%），但<strong>名義風險一模一樣</strong>！</div>
+            <div>• <strong>爆倉危機</strong>：一旦正股急跌兼 IV 飆升，券商要求的維持保證金會急劇膨脹，若現金不足將遭強制平倉 (Margin Call)。</div>
+            <div>• <strong>鐵律</strong>：永遠以名義接貨總額 $${(s.Kp * mult).toLocaleString()} 控制倉位上限，切勿以保證金比例重倉。</div>`;
+          legCards = [
+            { title: '初始佔用保證金', val: `$${Math.round(capReq).toLocaleString()}`, sub: `佔名義貨值 ${s.marginPct}%`, cls: 'text-rose-300' },
+            { title: '實際名義接貨義務', val: `$${Math.round(s.Kp * mult).toLocaleString()}`, sub: `真實風險基準（切勿忽略）`, cls: 'text-amber-300' },
+            { title: '對比 CSP 年化差距', val: `${(staticRet * 365 / s.dte).toFixed(1)}%`, sub: `CSP 同條件僅 ${cspYield.toFixed(1)}%`, cls: 'text-cyan-300' }
+          ];
+        } else if (strat === 'pp') {
+          basis = s.cost + Math.abs(netOpt);
+          const insPct = s.S > 0 ? ((pK0 / s.S) * 100) : 0;
+          basisNote = `保費佔現價 ${insPct.toFixed(2)}%`;
+          capReq = (s.cost + pK0) * mult;
+          capNote = `正股 + 買入 Put 保費`;
+          maxP = Infinity;
+          maxPNote = `上方完全不封頂`;
+          maxL = Math.max(0, (s.cost - s.Kp) + pK0) * mult;
+          maxLNote = `跌破 $${s.Kp} 鎖死虧損`;
+          bePrice = basis;
+          staticRet = -insPct;
+          mechTitle = '🛡️ Protective Put（保護性認沽 / 正股買保險）';
+          mechHtml = `
+            <div>• <strong>最適合</strong>：長線持股遇上財報、議息或黑天鵝風險，想鎖住最大跌幅但<strong>不想錯過大升浪</strong>。</div>
+            <div>• <strong>運作</strong>：付 $${pK0.toFixed(2)}/股買 $${s.Kp} Put，無論跌到幾低都可以用 $${s.Kp} 賣出正股（最大虧損封頂）。</div>
+            <div>• <strong>代價</strong>：若股價無跌，到期後保費歸零（類似買火險）。打和價上升至 <strong>$${basis.toFixed(2)}</strong>。</div>`;
+          legCards = [
+            { title: `持有正股 (${mult} 股)`, val: `$${(s.cost * mult).toLocaleString()}`, sub: `成本 $${s.cost.toFixed(2)} / 股`, cls: 'text-amber-300' },
+            { title: `買入 Put @ $${s.Kp}`, val: fmtSignedUsd(-pK0 * mult, 0), sub: `-$${pK0.toFixed(2)} / 股 (保費)`, cls: 'text-rose-400' },
+            { title: '最低保底出售價', val: `$${s.Kp.toFixed(2)}`, sub: `最差虧損 ${fmtSignedUsd(-maxL, 0)}`, cls: 'text-sky-300' }
+          ];
+        } else if (strat === 'collar') {
+          basis = Math.max(0, s.cost - netOpt);
+          basisNote = netOpt >= 0 ? `淨收租降成本 $${netOpt.toFixed(2)}` : `淨付保險費 $${Math.abs(netOpt).toFixed(2)}`;
+          capReq = Math.max(0, s.cost - netOpt) * mult;
+          capNote = `正股 + Put - Call`;
+          maxP = ((s.Kc - s.cost) + netOpt) * mult;
+          maxPNote = `升破 $${s.Kc} 鎖定止賺`;
+          maxL = Math.max(0, (s.cost - s.Kp) - netOpt) * mult;
+          maxLNote = `跌破 $${s.Kp} 鎖死虧損`;
+          bePrice = basis;
+          staticRet = capReq > 0 ? (netOptTot / capReq) * 100 : 0;
+          mechTitle = '🔒 Collar（領口策略 / 零成本雙向保護）';
+          mechHtml = `
+            <div>• <strong>最適合</strong>：正股已經大賺、想「<strong>低成本甚至免費</strong>」鎖住利潤過業績期或震盪市。</div>
+            <div>• <strong>做法</strong>：同時買入 $${s.Kp} Put（鎖底）+ 賣出 $${s.Kc} Call（用權利金補貼保費）。試按上方「✨ 試算零成本領口」！</div>
+            <div>• <strong>取捨</strong>：收益區間鎖在 <strong>$${s.Kp} ~ $${s.Kc}</strong> 之間，換取極低持有壓力。</div>`;
+          legCards = [
+            { title: `買入 Put @ $${s.Kp}`, val: fmtSignedUsd(-pK0 * mult, 0), sub: `-$${pK0.toFixed(2)} / 股 (鎖底)`, cls: 'text-rose-400' },
+            { title: `賣出 Call @ $${s.Kc}`, val: fmtSignedUsd(cK0 * mult, 0), sub: `+$${cK0.toFixed(2)} / 股 (補貼)`, cls: 'text-emerald-400' },
+            { title: '期權淨現金流', val: fmtSignedUsd(netOptTot, 0), sub: `${netOpt >= 0 ? '零成本兼收息' : '低成本保費'} (${fmtSignedUsd(netOpt)}/股)`, cls: netOpt >= 0 ? 'text-emerald-300' : 'text-amber-300' }
+          ];
+        } else if (strat === 'repair') {
+          // Stock + 1 Long Call(Kr) - 2 Short Call(Kc)
+          basis = s.cost - (netOpt);
+          const oldLossNeeded = Math.max(0, s.cost - s.S);
+          const repairBE = (s.cost + s.Kr - netOpt) / 2; // when Kr <= S <= Kc: (S - cost) + (S - Kr) + netOpt = 0 => 2S = cost + Kr - netOpt
+          bePrice = (s.cost - netOpt <= s.Kr) ? (s.cost - netOpt) : Math.min(s.Kc, Math.max(s.Kr, repairBE));
+          basisNote = `原回本 $${s.cost.toFixed(1)} → 新打和 $${bePrice.toFixed(1)}`;
+          capReq = Math.max(0, s.cost - netOpt) * mult;
+          capNote = `免額外加注買股現金`;
+          maxP = ((s.Kc - s.cost) + (s.Kc - s.Kr) + netOpt) * mult;
+          maxPNote = `正股反彈至 $${s.Kc} 封頂`;
+          maxL = Math.max(0, s.cost - netOpt) * mult;
+          maxLNote = `跌至 $0（無額外保護）`;
+          staticRet = capReq > 0 ? (netOptTot / capReq) * 100 : 0;
+          mechTitle = '🔧 Stock Repair（比率解套策略 · 1x2 Call Ratio）';
+          mechHtml = `
+            <div>• <strong>最適合</strong>：正股買貴咗被套牢（例如成本 $${s.cost}、現價 $${s.S}），<strong>唔想再攞現金溝貨</strong>但想加快回本。</div>
+            <div>• <strong>原理</strong>：在現有持股上加 <strong>買 1 張 $${s.Kr} Call + 賣 2 張 $${s.Kc} Call</strong>（最好做到接近零成本 ${fmtSignedUsd(netOpt)}/股）。</div>
+            <div>• <strong>效果</strong>：股價只要反彈一半去到 <strong>$${bePrice.toFixed(2)}</strong> 就可以提早回本（而非等返去 $${s.cost.toFixed(2)}）！代價係升破 $${s.Kc} 封頂。</div>`;
+          legCards = [
+            { title: `買 1 張 Call @ $${s.Kr}`, val: fmtSignedUsd(-cR0 * mult, 0), sub: `-$${cR0.toFixed(2)} / 股 (雙倍反彈)`, cls: 'text-purple-300' },
+            { title: `賣 2 張 Call @ $${s.Kc}`, val: fmtSignedUsd(2 * cK0 * mult, 0), sub: `+$${(2 * cK0).toFixed(2)} / 股 (資助)`, cls: 'text-emerald-400' },
+            { title: '解套目標回本價', val: `$${bePrice.toFixed(2)}`, sub: `原本需回升 $${oldLossNeeded.toFixed(2)} 到 $${s.cost}`, cls: 'text-cyan-300' }
+          ];
+        }
+
+        // Compute PoP numerically across lognormal distribution
+        const payoffForPoP = (sVal) => evalHybrid(strat, sVal, tInitY, cfg).expPnl;
+        const qm6 = computeQuantitativeMetrics(s.S, tInitY, s.iv, s.rate, s.div, 0, false, payoffForPoP, maxP === Infinity ? Infinity : maxP / mult, maxL / mult);
+
+        // Update KPI cards
+        m6LblNet.textContent = netOpt >= 0 ? '淨收權利金 (每股)' : '淨付權利金 (每股)';
+        m6ValNet.textContent = fmtSignedUsd(netOpt);
+        m6ValNet.className = `text-xl font-bold tracking-tight mt-1 ${netOpt >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        m6DescNet.textContent = `總額 ${fmtSignedUsd(netOptTot, 0)} (${mult}股)`;
+
+        m6LblBasis.textContent = (strat === 'csp' || strat === 'naked-put') ? '有效接貨成本價' : (strat === 'repair' ? '新解套回本價' : '有效持股成本價');
+        m6ValBasis.textContent = '$' + (strat === 'repair' ? bePrice : basis).toFixed(2);
+        m6DescBasis.textContent = basisNote;
+
+        m6ValYield.textContent = `${staticRet >= 0 ? '' : ''}${staticRet.toFixed(2)}%`;
+        m6DescYield.textContent = `年化 ${(staticRet * (365 / s.dte)).toFixed(1)}%`;
+
+        m6ValMaxP.textContent = maxP === Infinity ? '無限 (+∞)' : fmtSignedUsd(maxP, 0);
+        m6DescMaxP.textContent = maxPNote;
+
+        m6ValMaxL.textContent = fmtSignedUsd(-Math.abs(maxL), 0);
+        m6DescMaxL.textContent = maxLNote;
+
+        m6ValCap.textContent = '$' + Math.round(capReq).toLocaleString();
+        m6DescCap.textContent = capNote;
+
+        m6ValPop.textContent = qm6.pop.toFixed(1) + '%';
+        m6DescPop.textContent = `打和價 $${bePrice.toFixed(2)}`;
+
+        m6ValDelta.textContent = (evNow.delta >= 0 ? '+' : '') + evNow.delta.toFixed(2);
+        m6DescDelta.textContent = `純持股為 ${(hasStock ? '+1.00' : '0.00')} (${Math.round(evNow.delta * mult)} 股等值)`;
+
+        m6MechTitle.textContent = mechTitle;
+        m6MechBody.innerHTML = mechHtml;
+        m6LegBreakdown.innerHTML = legCards.map(c => `
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <div class="text-slate-400 text-[11px]">${c.title}</div>
+            <div class="font-bold text-base mt-0.5 ${c.cls}">${c.val}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${c.sub}</div>
+          </div>`).join('');
+
+        // Render Chart M6
+        if (!chartM6) return;
+        const minP = Math.max(1, Math.floor(Math.min(s.S, s.cost, hasKp ? s.Kp : s.S) * 0.65));
+        const maxPPlot = Math.ceil(Math.max(s.S, s.cost, hasKc ? s.Kc : s.S) * 1.35);
+        const steps = 70;
+        const dP = (maxPPlot - minP) / steps;
+        const labels = [], nowLine = [], expLine = [], stockLine = [], zeroLine = [];
+        const dec0 = [], dec1 = [], dec2 = [], decExp = [], greekLine = [];
+
+        for (let i = 0; i <= steps; i++) {
+          const sv = parseFloat((minP + i * dP).toFixed(1));
+          labels.push(sv);
+          zeroLine.push(0);
+          const ev = evalHybrid(strat, sv, tCurrY, cfg);
+          if (s.currentTab === 'pnl') {
+            nowLine.push(ev.pnl * mult);
+            expLine.push(ev.expPnl * mult);
+            stockLine.push(ev.stockPnl * mult);
+          } else if (s.currentTab === 'decay') {
+            dec0.push(evalHybrid(strat, sv, tInitY, cfg).pnl * mult);
+            dec1.push(evalHybrid(strat, sv, Math.max(0.0001, tInitY * 0.5), cfg).pnl * mult);
+            dec2.push(evalHybrid(strat, sv, Math.max(0.0001, tInitY * 0.15), cfg).pnl * mult);
+            decExp.push(ev.expPnl * mult);
+          } else {
+            greekLine.push(ev[s.selectedGreek]);
+          }
+        }
+
+        if (s.currentTab === 'pnl') {
+          chartM6.options.scales.y.title.text = `總損益 P&L ($ · ${mult}股)`;
+          chartM6.data.labels = labels;
+          chartM6.data.datasets = [
+            { label: `混合策略今日理論 (剩 ${remDays.toFixed(0)} 天)`, data: nowLine, borderColor: '#f59e0b', borderWidth: 2.5, tension: 0.25, fill: false },
+            { label: '混合策略到期結算 (T=0)', data: expLine, borderColor: '#10b981', borderWidth: 2.5, borderDash: [6, 4], fill: false },
+            { label: '對照：單純持股 (Buy & Hold)', data: stockLine, borderColor: '#64748b', borderWidth: 1.8, borderDash: [2, 3], fill: false },
+            { label: '零軸基準', data: zeroLine, borderColor: 'rgba(148,163,184,0.35)', borderWidth: 1, fill: false }
+          ];
+          m6ChartInsight.innerHTML = `虛線灰線代表<strong>單純持有 ${mult} 股正股</strong>；當黃/綠線喺灰線<strong>上面</strong>，代表混合策略跑贏純持股（收租／保險發揮作用）！目前有效打和價為 <strong>$${bePrice.toFixed(2)}</strong>。`;
+        } else if (s.currentTab === 'decay') {
+          chartM6.options.scales.y.title.text = `總損益 P&L ($ · ${mult}股)`;
+          chartM6.data.labels = labels;
+          chartM6.data.datasets = [
+            { label: '開倉當日', data: dec0, borderColor: '#38bdf8', borderWidth: 2, fill: false },
+            { label: '過半時間 (50% DTE)', data: dec1, borderColor: '#a855f7', borderWidth: 2, fill: false },
+            { label: '臨近到期 (15% DTE)', data: dec2, borderColor: '#f59e0b', borderWidth: 2, fill: false },
+            { label: '到期結算 (T=0)', data: decExp, borderColor: '#10b981', borderWidth: 2.5, borderDash: [6, 4], fill: false },
+            { label: '零軸', data: zeroLine, borderColor: 'rgba(148,163,184,0.35)', borderWidth: 1, fill: false }
+          ];
+          m6ChartInsight.innerHTML = `觀察時間衰減點樣將「圓滑曲線」逐步拉直貼向「到期折線」——收租類策略（CC / CSP）時間越過越著數，買保險類（PP）則需承擔保費折舊。`;
+        } else {
+          const gMap = {
+            delta: { lbl: '組合淨 Delta (對比純持股 +1.00)', col: '#38bdf8' },
+            gamma: { lbl: '組合淨 Gamma', col: '#a855f7' },
+            theta: { lbl: '組合淨 Theta (每日每股)', col: '#f59e0b' },
+            vega: { lbl: '組合淨 Vega (每1% IV 每股)', col: '#ec4899' }
+          };
+          const gm = gMap[s.selectedGreek];
+          chartM6.options.scales.y.title.text = gm.lbl;
+          chartM6.data.labels = labels;
+          chartM6.data.datasets = [
+            { label: gm.lbl, data: greekLine, borderColor: gm.col, backgroundColor: gm.col + '20', borderWidth: 2.5, fill: true, tension: 0.25 },
+            { label: '零軸', data: zeroLine, borderColor: 'rgba(148,163,184,0.35)', borderWidth: 1, fill: false }
+          ];
+          m6ChartInsight.innerHTML = `正股本身 Delta 恆等於 <strong>+1.00</strong>，Gamma / Theta / Vega 全為 0；混合期權後即可自由塑形方向曝險同時間收益。`;
+        }
+        chartM6.update();
+      }
+
+      // ---- WHEEL LIFECYCLE SIMULATOR ----
+      function getWheelEstPrem() {
+        const w = appState.m6.wheel;
+        const tY = Math.max(0.0001, w.dte / 365);
+        const isCall = w.phase === 'cc';
+        return calculateBSM(w.spot, w.strike, tY, w.iv, appState.m6.rate, appState.m6.div, isCall).price;
+      }
+
+      function updateWheelUI() {
+        const w = appState.m6.wheel;
+        const mult = appState.m6.mult;
+        const prem = getWheelEstPrem();
+
+        const spotIn = document.getElementById('wheel-input-spot');
+        const strikeIn = document.getElementById('wheel-input-strike');
+        const dteIn = document.getElementById('wheel-input-dte');
+        const ivIn = document.getElementById('wheel-input-iv');
+        if (spotIn && document.activeElement !== spotIn) spotIn.value = w.spot.toFixed(1);
+        if (strikeIn && document.activeElement !== strikeIn) strikeIn.value = w.strike.toFixed(1);
+        if (dteIn && document.activeElement !== dteIn) dteIn.value = w.dte;
+        if (ivIn && document.activeElement !== ivIn) ivIn.value = Math.round(w.iv * 100);
+
+        document.getElementById('wheel-est-prem').textContent = `+${fmtUsd(prem)} / 股 (+$${Math.round(prem * mult).toLocaleString()})`;
+
+        // Steps highlight
+        const activeStep = w.phase === 'csp' ? 1 : 3;
+        [1, 2, 3, 4].forEach(idx => {
+          const el = document.getElementById('wheel-step-' + idx);
+          if (!el) return;
+          if (idx === activeStep) {
+            el.className = 'p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950/50 shadow';
+          } else {
+            el.className = 'p-3 rounded-xl border border-slate-800 bg-slate-950/60 opacity-75';
+          }
+        });
+
+        const phaseTitle = document.getElementById('wheel-phase-title');
+        const holdBadge = document.getElementById('wheel-holding-badge');
+        const lblStrike = document.getElementById('wheel-lbl-strike');
+        const btnOtmT = document.getElementById('wheel-btn-otm-title');
+        const btnOtmD = document.getElementById('wheel-btn-otm-desc');
+        const btnItmT = document.getElementById('wheel-btn-itm-title');
+        const btnItmD = document.getElementById('wheel-btn-itm-desc');
+
+        if (w.phase === 'csp') {
+          phaseTitle.textContent = `目前階段：步驟 1 · 賣出 Cash-Secured Put (第 ${w.round} 輪)`;
+          holdBadge.textContent = '持有現金';
+          holdBadge.className = 'text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold';
+          lblStrike.textContent = 'Short Put 行使價 ($)';
+          btnOtmT.textContent = '✅ 到期高於行使價 (OTM 過期)';
+          btnOtmD.textContent = '全收權利金，保留現金繼續賣 Put';
+          btnItmT.textContent = '📥 跌破行使價 (接貨買入正股)';
+          btnItmD.textContent = `以 $${w.strike.toFixed(1)} 接貨，自動轉入步驟 3 賣 Call`;
+        } else {
+          phaseTitle.textContent = `目前階段：步驟 3 · 賣出 Covered Call (第 ${w.round} 輪)`;
+          holdBadge.textContent = `持有 ${mult} 股`;
+          holdBadge.className = 'text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold';
+          lblStrike.textContent = 'Short Call 行使價 ($)';
+          btnOtmT.textContent = '✅ 到期低於行使價 (保留持股)';
+          btnOtmD.textContent = '全收權利金，壓低成本繼續賣 Call';
+          btnItmT.textContent = '🚀 升破行使價 (被 Call 走止賺)';
+          btnItmD.textContent = `以 $${w.strike.toFixed(1)} 賣出正股，返回步驟 1 循環`;
+        }
+
+        // Stats
+        const adjBasis = w.holdingStock ? Math.max(0, w.stockBuyPrice - w.totalPrem) : null;
+        const unrealStock = w.holdingStock ? (w.spot - w.stockBuyPrice) : 0;
+        const totalPnlPerShare = w.totalPrem + w.realizedStockPnl + unrealStock;
+        const refCap = (w.holdingStock ? w.stockBuyPrice : w.strike) || 100;
+        const annPct = w.totalDays > 0 ? ((totalPnlPerShare / refCap) * (365 / w.totalDays) * 100) : 0;
+
+        document.getElementById('wheel-stat-prem').textContent = fmtSignedUsd(w.totalPrem * mult, 0);
+        document.getElementById('wheel-stat-basis').textContent = adjBasis !== null ? `$${adjBasis.toFixed(2)}` : '— (未持股)';
+        const pnlEl = document.getElementById('wheel-stat-pnl');
+        pnlEl.textContent = fmtSignedUsd(totalPnlPerShare * mult, 0);
+        pnlEl.className = `text-lg font-bold mt-0.5 ${totalPnlPerShare >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        document.getElementById('wheel-stat-ann').textContent = `${w.totalDays} 天 · ${annPct >= 0 ? '+' : ''}${annPct.toFixed(1)}%`;
+
+        // Ledger
+        const tbody = document.getElementById('wheel-ledger-body');
+        if (!w.ledger.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="px-3 py-5 text-center text-slate-500">尚未執行任何輪次 — 請按上方按鈕開始模擬，或按「⚡ 一鍵模擬 6 輪震盪市」。</td></tr>';
+        } else {
+          tbody.innerHTML = w.ledger.map(r => `
+            <tr class="hover:bg-slate-800/40">
+              <td class="px-3 py-2 font-mono text-slate-400">#${r.round}</td>
+              <td class="px-3 py-2 font-semibold ${r.action.includes('CSP') ? 'text-emerald-300' : 'text-amber-300'}">${r.action}</td>
+              <td class="px-3 py-2 font-mono">$${r.strike.toFixed(1)}</td>
+              <td class="px-3 py-2">${r.result}</td>
+              <td class="px-3 py-2 text-right font-mono text-emerald-400">${fmtSignedUsd(r.premPerShare * mult, 0)}</td>
+              <td class="px-3 py-2 text-right font-mono text-amber-300">${r.adjBasis !== null ? '$' + r.adjBasis.toFixed(2) : '—'}</td>
+              <td class="px-3 py-2 text-right font-mono font-bold ${r.totalPnlPerShare >= 0 ? 'text-cyan-300' : 'text-rose-400'}">${fmtSignedUsd(r.totalPnlPerShare * mult, 0)}</td>
+            </tr>`).join('');
+        }
+
+        // Chart
+        if (chartWheel) {
+          const labels = ['起點', ...w.ledger.map(r => `第${r.round}輪`)];
+          const cumPrem = [0];
+          const netPnl = [0];
+          let runP = 0;
+          w.ledger.forEach(r => {
+            runP += r.premPerShare;
+            cumPrem.push(Math.round(runP * mult));
+            netPnl.push(Math.round(r.totalPnlPerShare * mult));
+          });
+          chartWheel.data.labels = labels;
+          chartWheel.data.datasets = [
+            { label: `累積已收權利金 ($)`, data: cumPrem, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', borderWidth: 2, fill: true, tension: 0.2 },
+            { label: `飛輪總淨損益 (已+未實現 $)`, data: netPnl, borderColor: '#38bdf8', borderWidth: 2.5, fill: false, tension: 0.2 }
+          ];
+          chartWheel.update();
+        }
+      }
+
+      function stepWheelExact(isAssigned, overrideSpotAfter) {
+        const w = appState.m6.wheel;
+        const usedStrike = w.strike;
+        const prem = getWheelEstPrem();
+        w.totalPrem += prem;
+        w.totalDays += w.dte;
+        let action = '', result = '';
+        if (w.phase === 'csp') {
+          action = '賣出 CSP';
+          if (!isAssigned) {
+            result = '✅ OTM 過期全收租';
+            w.spot = overrideSpotAfter !== undefined ? overrideSpotAfter : Math.max(usedStrike + 2, Math.round(w.spot * 1.02));
+          } else {
+            result = `📥 跌破接貨 @ $${usedStrike.toFixed(1)}`;
+            w.holdingStock = true;
+            w.stockBuyPrice = usedStrike;
+            w.spot = overrideSpotAfter !== undefined ? overrideSpotAfter : Math.max(1, Math.round(usedStrike * 0.95 * 10) / 10);
+            w.phase = 'cc';
+            w.strike = Math.round(w.stockBuyPrice * 1.03);
+          }
+        } else {
+          action = '賣出 CC';
+          if (!isAssigned) {
+            result = '✅ 留股繼續收租';
+            w.spot = overrideSpotAfter !== undefined ? overrideSpotAfter : Math.max(1, Math.min(usedStrike - 1, Math.round(w.spot * 1.01 * 10) / 10));
+          } else {
+            const stockGain = usedStrike - w.stockBuyPrice;
+            w.realizedStockPnl += stockGain;
+            result = `🚀 被 Call 走 (${fmtSignedUsd(stockGain)}/股)`;
+            w.holdingStock = false;
+            w.stockBuyPrice = 0;
+            w.spot = overrideSpotAfter !== undefined ? overrideSpotAfter : Math.round(usedStrike * 1.02 * 10) / 10;
+            w.phase = 'csp';
+            w.strike = Math.round(w.spot * 0.95);
+          }
+        }
+        const adjBasis = w.holdingStock ? Math.max(0, w.stockBuyPrice - w.totalPrem) : null;
+        const unreal = w.holdingStock ? (w.spot - w.stockBuyPrice) : 0;
+        const totalPnlPerShare = w.totalPrem + w.realizedStockPnl + unreal;
+        w.ledger.push({ round: w.round, action, strike: usedStrike, result, premPerShare: prem, adjBasis, totalPnlPerShare });
+        w.round += 1;
+        updateWheelUI();
+      }
+
+      function resetWheel() {
+        appState.m6.wheel = {
+          phase: 'csp', round: 1, spot: 100, strike: 95, dte: 30, iv: 0.32,
+          holdingStock: false, stockBuyPrice: 0, totalPrem: 0, realizedStockPnl: 0, totalDays: 0, ledger: []
+        };
+        updateWheelUI();
+      }
+
+      function setupModule6Listeners() {
+        m6StratBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sName = btn.dataset.m6strat;
+            appState.m6.strategy = sName;
+            const S = appState.m6.S;
+            if (sName === 'cc') { appState.m6.cost = S; appState.m6.Kc = Math.round(S * 1.05); }
+            else if (sName === 'csp' || sName === 'naked-put') { appState.m6.Kp = Math.round(S * 0.95); }
+            else if (sName === 'pp') { appState.m6.cost = S; appState.m6.Kp = Math.round(S * 0.93); }
+            else if (sName === 'collar') { appState.m6.cost = S; appState.m6.Kp = Math.round(S * 0.93); appState.m6.Kc = Math.round(S * 1.08); }
+            else if (sName === 'repair') { appState.m6.cost = Math.round(S * 1.20); appState.m6.Kr = Math.round(S); appState.m6.Kc = Math.round(S * 1.10); }
+            updateModule6();
+          });
+        });
+
+        m6MultBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            appState.m6.mult = parseInt(btn.dataset.m6mult, 10) || 100;
+            updateModule6();
+          });
+        });
+
+        ['S', 'cost', 'Kp', 'Kc', 'Kr'].forEach(k => {
+          const sl = document.getElementById('m6-input-' + (k === 'S' ? 'S' : k.toLowerCase()));
+          const nm = document.getElementById('m6-num-' + (k === 'S' ? 'S' : k.toLowerCase()));
+          const handler = (val) => {
+            const v = parseFloat(val);
+            if (!isNaN(v) && v > 0) {
+              appState.m6[k] = v;
+              updateModule6();
+            }
+          };
+          if (sl) sl.addEventListener('input', (e) => handler(e.target.value));
+          if (nm) {
+            nm.addEventListener('input', (e) => handler(e.target.value));
+            nm.addEventListener('change', (e) => handler(e.target.value));
+          }
+        });
+
+        m6InputDte.addEventListener('input', (e) => { appState.m6.dte = parseInt(e.target.value, 10) || 30; updateModule6(); });
+        m6InputIv.addEventListener('input', (e) => { appState.m6.iv = (parseFloat(e.target.value) || 30) / 100; updateModule6(); });
+        m6InputMargin.addEventListener('input', (e) => { appState.m6.marginPct = parseFloat(e.target.value) || 20; updateModule6(); });
+        m6InputPassed.addEventListener('input', (e) => { appState.m6.daysPassed = parseFloat(e.target.value) || 0; updateModule6(); });
+
+        if (m6BtnReset) {
+          m6BtnReset.addEventListener('click', () => {
+            const s = appState.m6;
+            s.S = 100; s.cost = s.strategy === 'repair' ? 120 : 100;
+            s.Kp = 95; s.Kc = s.strategy === 'repair' ? 110 : 105; s.Kr = 100;
+            s.daysPassed = 0; s.dte = 30; s.iv = 0.30;
+            updateModule6();
+          });
+        }
+
+        if (m6BtnZeroCollar) {
+          m6BtnZeroCollar.addEventListener('click', () => {
+            const s = appState.m6;
+            const tY = Math.max(0.0001, s.dte / 365);
+            const putPrem = calculateBSM(s.S, s.Kp, tY, s.iv, s.rate, s.div, false).price;
+            // Binary search Kc so Call(Kc) ≈ Put(Kp)
+            let lo = s.S, hi = s.S * 1.8;
+            for (let i = 0; i < 28; i++) {
+              const mid = (lo + hi) / 2;
+              const cPrem = calculateBSM(s.S, mid, tY, s.iv, s.rate, s.div, true).price;
+              if (cPrem > putPrem) lo = mid; else hi = mid;
+            }
+            s.Kc = Math.round(((lo + hi) / 2) * 2) / 2;
+            updateModule6();
+          });
+        }
+
+        const setM6Tab = (tab) => {
+          appState.m6.currentTab = tab;
+          m6TabPnl.className = tab === 'pnl' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-600 text-white shadow transition cursor-pointer' : 'px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition cursor-pointer';
+          m6TabDecay.className = tab === 'decay' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-600 text-white shadow transition cursor-pointer' : 'px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition cursor-pointer';
+          m6TabGreeks.className = tab === 'greeks' ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-600 text-white shadow transition cursor-pointer' : 'px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition cursor-pointer';
+          m6GreekSel.classList.toggle('hidden', tab !== 'greeks');
+          updateModule6();
+        };
+        m6TabPnl.addEventListener('click', () => setM6Tab('pnl'));
+        m6TabDecay.addEventListener('click', () => setM6Tab('decay'));
+        m6TabGreeks.addEventListener('click', () => setM6Tab('greeks'));
+
+        m6GBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            appState.m6.selectedGreek = btn.dataset.m6g;
+            m6GBtns.forEach(b => {
+              b.className = b === btn
+                ? 'm6-g-btn px-2 py-1 text-[11px] font-bold rounded bg-sky-600 text-white'
+                : 'm6-g-btn px-2 py-1 text-[11px] font-medium rounded text-slate-400 hover:text-white';
+            });
+            updateModule6();
+          });
+        });
+
+        // Wheel inputs & actions
+        const wSpot = document.getElementById('wheel-input-spot');
+        const wStrike = document.getElementById('wheel-input-strike');
+        const wDte = document.getElementById('wheel-input-dte');
+        const wIv = document.getElementById('wheel-input-iv');
+        if (wSpot) wSpot.addEventListener('change', (e) => { appState.m6.wheel.spot = Math.max(1, parseFloat(e.target.value) || 100); updateWheelUI(); });
+        if (wStrike) wStrike.addEventListener('change', (e) => { appState.m6.wheel.strike = Math.max(1, parseFloat(e.target.value) || 95); updateWheelUI(); });
+        if (wDte) wDte.addEventListener('change', (e) => { appState.m6.wheel.dte = Math.max(1, parseInt(e.target.value, 10) || 30); updateWheelUI(); });
+        if (wIv) wIv.addEventListener('change', (e) => { appState.m6.wheel.iv = Math.max(0.05, (parseFloat(e.target.value) || 32) / 100); updateWheelUI(); });
+
+        document.getElementById('wheel-btn-otm').addEventListener('click', () => stepWheelExact(false));
+        document.getElementById('wheel-btn-itm').addEventListener('click', () => stepWheelExact(true));
+        document.getElementById('wheel-reset').addEventListener('click', resetWheel);
+        document.getElementById('wheel-sim-6').addEventListener('click', () => {
+          resetWheel();
+          stepWheelExact(false, 101); // CSP OTM
+          stepWheelExact(true, 92);   // CSP Assigned @ 95
+          stepWheelExact(false, 95);  // CC OTM
+          stepWheelExact(true, 101);  // CC Called away @ 98
+          stepWheelExact(false, 103); // CSP OTM
+          stepWheelExact(false, 105); // CSP OTM
+        });
+        document.getElementById('wheel-sim-crash').addEventListener('click', () => {
+          resetWheel();
+          stepWheelExact(true, 70);   // Assigned @ 95, crashes to 70 (-26%)
+          stepWheelExact(false, 72);  // Trying to sell CC far below cost
+          stepWheelExact(false, 68);  // Still underwater despite premiums
+        });
+      }
+
       window.addEventListener('load', () => {
         initChartM1();
         initChartM2();
         initChartM3();
         initChartM4();
         initChartM5();
+        initChartM6();
+        initChartWheel();
         setupModule1Listeners();
         setupModule2Listeners();
         setupModule3Listeners();
         setupModule4Listeners();
         setupModule5Listeners();
+        setupModule6Listeners();
         updateModule1();
         updateModule2();
         updateModule3();
         updateModule4();
         updateModule5();
+        updateModule6();
       });
 
     })();
